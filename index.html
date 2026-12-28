@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calistenia">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b110b;--panel:#121b12;--panel2:#182318;--line:#2a3829;--txt:#eef1e4;--mut:#a3b096;--faint:#8a977e;--oliva:#8fa656;--oliva2:#b7cf7c;--crema:#e9ecdc;--rojo:#e08a6a;--ambar:#dbb24c;
 --piel:#dcb78f;--lejos:#8d7355;--short:#4b5d44;--short2:#35432f;--bota:#a58b5a;--bota2:#6d5c3c;--polo:#7d9150;--piso:#3a4636;--caja:#8a6b3e}
@@ -83,6 +83,68 @@ table{width:100%;border-collapse:collapse}td+td,th{white-space:nowrap}td+td,th+t
 .cod{word-break:break-all;background:var(--panel2);border-radius:5px;padding:12px;font-size:13px;margin:10px 0;max-height:110px;overflow:auto}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--crema);color:#141a10;border-radius:5px;padding:11px 18px;font-weight:600;z-index:40;max-width:90vw;text-align:center}
 @media(max-width:350px){.reloj{font-size:62px}.dia{font-size:17px}.dia small{font-size:10px}}
+/* ===== ESTILO TÁCTICO ===== */
+body{background:var(--bg) radial-gradient(circle at 50% 0%,#141f14,#0a0f0a 60%) no-repeat;background-attachment:fixed}
+.card,.op,.sheet,.esc,.in,.btn,.chip,.dia,.th,.filt button{border-radius:2px}
+.sheet{border-radius:10px 10px 0 0}
+.btn{background:linear-gradient(180deg,#eff1e7,#d6dac8);text-transform:uppercase;letter-spacing:.04em}
+.btn.alt{background:none;letter-spacing:.03em}
+.btn.ol{background:#52622f;border:1px solid var(--oliva);color:#eff1e7}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.card{position:relative}#app,.sheet{overflow-wrap:anywhere}
+.card::before,.card::after{content:"";position:absolute;width:10px;height:10px;pointer-events:none}
+.card::before{top:6px;left:6px;border-top:2px solid var(--crema);border-left:2px solid var(--crema)}
+.card::after{bottom:6px;right:6px;border-bottom:2px solid var(--crema);border-right:2px solid var(--crema)}
+.card.hoy{border-color:#52622f;background:linear-gradient(135deg,#182315,#0c130c);padding:20px 18px}
+.card.hoy h2{font-size:29px;margin:12px 0 4px}
+.ey{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.14em;color:var(--oliva2);text-transform:uppercase}
+.tag{display:inline-block;background:#52622f;color:#eff1e7;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px}
+.dat{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;color:var(--mut);text-transform:uppercase}
+.sec{display:flex;align-items:center;gap:8px;font:400 14px/1.3 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:24px 0 11px}
+.sec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--oliva);flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.yo{padding:0;display:flex;align-items:center;gap:10px;min-width:0;min-height:46px}
+.yo .ava{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #52622f;display:grid;place-items:center;color:var(--oliva2)}
+.ava svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.yo .nm{min-width:0}.yo b{display:block;font:600 17px/1.2 Oswald,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cajas{display:flex;gap:8px;flex:none}
+.caja{border:1px solid var(--line);min-width:58px;padding:6px 8px;text-align:center}
+.caja b{display:block;font:600 16px/1.2 Oswald,sans-serif}.caja b i{font-style:normal;font-size:12px}
+.caja small{display:block;font:400 12px/1.2 "Share Tech Mono",ui-monospace,monospace;color:var(--faint);text-transform:uppercase}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.tres .caja{min-width:0;padding:10px 4px;background:#0c130c}.tres .caja b{font-size:19px}
+.portada{position:relative;overflow:hidden;margin:0 -16px 16px;padding:26px 16px 14px;background:#0a0f0a url(portada.jpg) 50% 14%/cover}
+.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0f0ae0 5%,#0a0f0a70 55%,#0a0f0a40),linear-gradient(180deg,transparent 35%,#0a0f0a)}
+.portada::after,.alta.ini::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#9fc2748c,transparent);animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(420px)}}
+.portada>*{position:relative;z-index:1}
+.portada h1{font-size:42px;font-weight:700;line-height:1;margin:6px 0 10px}
+.sub{display:flex;align-items:center;gap:8px;color:var(--oliva2);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14px}.sub::before{content:"";width:20px;height:1px;background:currentColor}
+.fl{display:flex;justify-content:space-between;margin:8px 0 5px}
+.portada .fl:first-of-type{margin-top:46px}
+.prog{border-radius:0;background:#182318;border:1px solid var(--line);height:8px}.prog i{background:linear-gradient(90deg,#62753a,var(--oliva2))}
+.linea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.linea .card{margin:0;padding:18px 14px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.linea .card b{font:700 20px/1.2 Oswald,sans-serif}.linea .card .dat{line-height:1.3}
+.linea .card .tp{color:var(--oliva2)}
+.linea .now{border-color:var(--oliva);background:linear-gradient(135deg,#1c2a18,#0f170f)}
+.linea .lock{background:#0d140d}.linea .lock b,.linea .lock .tp{color:var(--faint)}.linea .lock .dat{color:var(--faint)}.linea .lock::before,.linea .lock::after{border-color:#46543f}
+.linea .ic{position:absolute;top:10px;right:10px;width:16px;height:16px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.linea .ok .ic{stroke:var(--oliva2)}
+.cita{border:1px solid var(--line);background:#0c130c;padding:12px 14px;color:var(--mut);font-style:italic;margin:8px 0 16px}
+nav{background:#0e160ef5}nav div{align-items:flex-end}
+nav button{font:400 12px/1 "Share Tech Mono",ui-monospace,monospace;text-transform:uppercase;gap:6px;min-width:0}
+nav .cen{flex:none;width:70px;min-height:60px;justify-content:flex-start}
+nav .cen span{width:56px;height:56px;margin-top:-20px;border-radius:50%;border:2px solid var(--oliva);background:var(--bg);display:grid;place-items:center;font:700 20px/1 Oswald,sans-serif;color:var(--oliva2)}
+nav .cen.on span{box-shadow:0 0 14px #8fa65666}
+.bar h1{font-size:22px}
+.alta h1{text-transform:uppercase}.alta .ey{margin-top:22px}.alta .ey+h1{margin-top:6px}
+.alta.ini{position:relative;overflow:hidden;margin:0 -16px;padding:20px 16px;background:linear-gradient(180deg,#0a0f0a55,#0a0f0a 62%),url(portada.jpg) 50% 0/100% auto no-repeat}
+.alta.ini h1{font-size:50px;font-weight:700;line-height:1;margin-top:150px!important}
+.op b{font-family:Oswald,sans-serif}
+.esc.v{aspect-ratio:16/9}
+.esc::after{content:"● DEMO";position:absolute;left:10px;top:9px;font:400 13px/1 "Share Tech Mono",ui-monospace,monospace;color:var(--rojo);letter-spacing:.06em;pointer-events:none}
+@media(max-width:350px){.portada h1{font-size:36px}.caja{min-width:50px}nav button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.portada::after,.alta.ini::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -439,7 +501,7 @@ const cant=(m,id)=>{const e=EX[id||m.id];if(m.test)return'Prueba';const v=e.u===
 const minutos=(d)=>{const L=mision(d,S);let t=PLAN[d-1].rest?0:100;L.forEach(m=>{const e=EX[m.id];const w=m.test?(m.id==='squat'?70:60):e.u==='seg'?m.val+5:m.val*3.2;t+=m.sets*(w*(e.s?2:1)+m.rest)});return Math.max(5,Math.round(t/60))};
 /* ===== DEMO: video si existe, silueta si no ===== */
 function demo(el,id){el.innerHTML='<svg class="fig" viewBox="'+vbox(id)+'" role="img" aria-label="Demostración: '+EX[id].n+'"></svg><button class="sw">Ver silueta</button>';figPlay(el.firstChild,id);
- if(!VIDEOS[id])return;const v=document.createElement('video');v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('playsinline','');v.src=VIDEOS[id];const b=el.querySelector('.sw');
+ el.classList.toggle('v',!!VIDEOS[id]);if(!VIDEOS[id])return;const v=document.createElement('video');v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute('playsinline','');v.src=VIDEOS[id];const b=el.querySelector('.sw');
  v.oncanplay=()=>{if(v.dataset.l)return;v.dataset.l=1;v.classList.add('on');b.style.display='block'};v.onerror=()=>v.remove();
  b.onclick=()=>{b.textContent=v.classList.toggle('on')?'Ver silueta':'Ver video'};el.insertBefore(v,b);v.play&&v.play().catch(()=>{})}
 const guia=id=>{const e=EX[id];return`<ol class="pasos">${e.c.map(t=>`<li>${t}</li>`).join('')}</ol>${e.x?`<p class="nota"><b>Evita:</b> ${e.x}</p>`:''}${e.e?`<p class="nota e"><b>Más fácil:</b> ${e.e}</p>`:''}`};
@@ -448,13 +510,13 @@ function verEx(id){const e=EX[id];sheet(`<h2>${e.n}</h2><p class="mut" style="ma
 let A={p:0};
 const META=[['muscular','Ganar fuerza y músculo'],['potencia','Ser más explosivo y saltar más'],['atletico','Estar en forma en general'],['agil','Moverme ligero y mejorar mi resistencia']];
 const NIV=[['principiante','Recién empiezo','Hago pocas flexiones o ninguna.'],['intermedio','Entreno a veces','Hago unas 10 flexiones seguidas.'],['avanzado','Entreno seguido','Hago 25 flexiones o más.']];
-function alta(){const cab=`<div class="prog"><i style="width:${(A.p+1)*20}%"></i></div>`,at=A.p?'<button class="btn alt" data-a="atras" style="margin-top:10px">Atrás</button>':'';let h='';
- if(A.p===0)h=`<h1>21 días de calistenia militar</h1><p class="mut">Una misión al día, con tu propio peso. ¿Cómo te llamamos, recluta?</p><label for="nom">Tu nombre</label><input id="nom" class="in" maxlength="24" autocomplete="given-name" value="${esc(A.n||'')}"><div class="fin"><button class="btn" data-a="nom">Continuar</button><button class="btn alt" data-a="codigo" style="margin-top:10px">Ya tengo un código de avance</button></div>`;
- if(A.p===1)h=`<h1>¿Cuál es tu nivel?</h1><p class="mut" style="margin-bottom:18px">Con esto ajustamos las repeticiones.</p>${NIV.map(([k,t,s])=>`<button class="op" data-a="niv" data-v="${k}"><b>${t}</b><span class="mut">${s}</span></button>`).join('')}<div class="fin">${at}</div>`;
- if(A.p===2)h=`<h1>¿Qué buscas primero?</h1><p class="mut" style="margin-bottom:18px">Tu respuesta define tu perfil de operador.</p>${META.map(([k,t])=>`<button class="op" data-a="meta" data-v="${k}"><b>${t}</b></button>`).join('')}<div class="fin">${at}</div>`;
+function alta(){const cab=`<div class="prog"><i style="width:${(A.p+1)*20}%"></i></div><p class="ey">Paso 0${A.p+1} // 05</p>`,at=A.p?'<button class="btn alt" data-a="atras" style="margin-top:10px">Atrás</button>':'';let h='';
+ if(A.p===0)h=`<h1>Calistenia<br>Militar</h1><p class="sub">Operación 21 días</p><p style="margin-top:12px">Una misión al día, con tu propio peso. ¿Cómo te llamamos, recluta?</p><label for="nom">Tu nombre</label><input id="nom" class="in" maxlength="24" autocomplete="given-name" value="${esc(A.n||'')}"><div class="fin"><button class="btn" data-a="nom">Continuar</button><button class="btn alt" data-a="codigo" style="margin-top:10px">Ya tengo un código de avance</button></div>`;
+ if(A.p===1)h=`<h1>Nivel de entrada</h1><p class="mut" style="margin-bottom:18px">¿Cuánto entrenas hoy? Con esto ajustamos las repeticiones.</p>${NIV.map(([k,t,s])=>`<button class="op" data-a="niv" data-v="${k}"><b>${t}</b><span class="mut">${s}</span></button>`).join('')}<div class="fin">${at}</div>`;
+ if(A.p===2)h=`<h1>Objetivo operativo</h1><p class="mut" style="margin-bottom:18px">¿Qué buscas primero? Tu respuesta define tu perfil de operador.</p>${META.map(([k,t])=>`<button class="op" data-a="meta" data-v="${k}"><b>${t}</b></button>`).join('')}<div class="fin">${at}</div>`;
  if(A.p===3)h=`<h1>Antes de empezar</h1><p>Si tienes una lesión, un problema del corazón, estás embarazada o llevas mucho tiempo sin moverte, consulta primero con un profesional de salud.</p><p style="margin-top:12px">Detente si sientes dolor en el pecho, mareo o un dolor fuerte.</p><div class="fin"><button class="btn" data-a="salud">Entendido</button>${at}</div>`;
- if(A.p===4){const p=PERFILES[A.perfil];h=`<p class="mut" style="margin-top:28px">${esc(A.n)}, tu perfil es</p><h1 style="margin-top:4px;font-size:48px;color:var(--oliva2)">${p.n}</h1><p>${p.d}</p><div class="esc" style="margin-top:20px"></div><div class="fin"><button class="btn" data-a="listo">Ver mi primera misión</button><button class="btn alt" data-a="yaiba" style="margin-top:10px">Ya había empezado, elegir mi día</button></div>`}
- app.className='';app.innerHTML=`<div class="alta">${cab}${h}</div>`;$('nav').hidden=true;if(A.p===4)demo($('.esc'),{muscular:'pushup',potencia:'jump_squat',atletico:'lunges',agil:'skater'}[A.perfil]);if(A.p===0&&!enMarco)$('#nom').focus();scrollTo(0,0)}
+ if(A.p===4){const p=PERFILES[A.perfil];h=`<p class="mut" style="margin-top:20px">Clasificación completa. ${esc(A.n)}, tu perfil es</p><h1 style="margin-top:4px;font-size:48px;color:var(--oliva2)">${p.n}</h1><p>${p.d}</p><div class="esc" style="margin-top:20px"></div><div class="fin"><button class="btn" data-a="listo">Ver mi primera misión</button><button class="btn alt" data-a="yaiba" style="margin-top:10px">Ya había empezado, elegir mi día</button></div>`}
+ app.className='';app.innerHTML=`<div class="alta${A.p?'':' ini'}">${cab}${h}</div>`;$('nav').hidden=true;if(A.p===4)demo($('.esc'),{muscular:'pushup',potencia:'jump_squat',atletico:'lunges',agil:'skater'}[A.perfil]);if(A.p===0&&!enMarco)$('#nom').focus();scrollTo(0,0)}
 function crea(d=1){S={...BASE,hechos:{},peso:[],prueba:{},nombre:A.n,nivel:A.niv,perfil:A.perfil,ini:hoyF()};for(let i=1;i<d;i++)S.hechos[i]=hoyF();save();tab='hoy';pinta()}
 /* ===== PANTALLAS ===== */
 let tab='hoy',filtro='Todos';
@@ -462,16 +524,18 @@ const avisos=()=>(!guardaOk?`<div class="av">Este navegador no deja guardar tu a
 const cab=t=>`<div class="bar"><h1>${t}</h1><button class="chip" data-a="ajustes">${esc(S.nombre)} · ${PERFILES[S.perfil].n}</button></div>`;
 const MAYA=['Hidrátate antes de empezar y ten un espacio libre de dos metros.','Si una serie te sale mal, haz la versión más fácil. La técnica manda.','¿Agujetas de ayer? Es normal. Calienta bien y baja un poco el ritmo.','Suelta el aire al hacer el esfuerzo y tómalo al bajar.','No te compares con nadie: compárate con tu prueba del día 1.'];
 function lista(d){return`<ul class="lista">${mision(d,S).map(m=>`<li><button class="fila" data-a="ex" data-v="${m.id}"><span class="th">${figStatic(m.id)}</span><span><b>${EX[m.id].n}</b>${m.extra?`<span class="mut sm">Extra de tu perfil ${PERFILES[S.perfil].n}</span>`:''}</span><span class="r">${cant(m)}</span></button></li>`).join('')}</ul>`}
-function vHoy(){const d=sig();if(d>21)return cab('Operación 21')+avisos()+`<div class="card hoy"><h2>Misión cumplida, ${esc(S.nombre)}</h2><p class="q">Completaste los 21 días. Mira en Avance cuánto mejoraste y, si quieres, repite el plan en un nivel más alto.</p><button class="btn" data-a="tab" data-v="avance">Ver mis resultados</button><button class="btn alt" data-a="otra" style="margin-top:10px">Empezar otra ronda</button></div>`;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg>',d2=n=>String(n).padStart(2,'0');
+function top_(){const u=S.peso[S.peso.length-1];return`<div class="top"><button class="yo" data-a="ajustes" aria-label="Tu perfil: ${esc(S.nombre)}, ${PERFILES[S.perfil].n}"><span class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></svg></span><span class="nm"><b>${esc(S.nombre)}</b><span class="dat">Clase: ${PERFILES[S.perfil].n}</span></span></button><div class="cajas"><div class="caja"><b>${nHechos()}<i>/21</i></b><small>Días</small></div><button class="caja" data-a="tab" data-v="avance"><b>${u?u.kg+'<i>kg</i>':'–'}</b><small>Peso</small></button></div></div>`}
+function portada(){const n=nHechos(),p=Math.round(n/21*100);return`<div class="portada"><p class="ey">Operación 21 días</p><h1>CALISTENIA<br>MILITAR</h1><p class="sub">Sistema de entrenamiento táctico</p><div class="fl dat"><span>Progreso</span><span>${p}%</span></div><div class="prog" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="21" aria-label="Días completados"><i style="width:${p}%"></i></div><div class="fl dat" style="margin-bottom:0"><span>Día 01</span><span>Día 21</span></div></div>`}
+function linea(){const n=sig();return'<h2 class="sec">Línea de tiempo de misión</h2><div class="linea">'+PLAN.map(d=>{const ok=S.hechos[d.d],no=!ok&&d.d!==n;return`<button class="card ${ok?'ok':no?'lock':'now'}" data-a="dia" data-v="${d.d}" aria-label="Día ${d.d}, ${d.t}${ok?', completado':no?', bloqueado':', misión activa'}">${ok?'<svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>':no?'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>':''}<b>Día ${d2(d.d)}</b><span class="dat tp">${d.k}</span><span class="dat">${minutos(d.d)} min // ${d.t}</span></button>`}).join('')+'</div>'}
+function vHoy(){const d=sig(),fin=`<h2 class="sec">Evolución de medidas</h2><div class="card">${S.peso.length>1?graf():`<p class="mut" style="text-align:center;padding:10px 0 16px">${S.peso.length?'Último registro: '+S.peso[0].kg+' kg. Con otro más verás tu evolución.':'No hay medidas registradas.'}</p>`}<button class="btn ol" data-a="tab" data-v="avance">Registrar medidas</button></div>
+ <h2 class="sec">Instructora de campo</h2><div class="card"><b style="color:var(--oliva2)">Maya</b><p style="margin:4px 0 2px">${MAYA[(Math.min(d,21)-1)%MAYA.length]}</p><button class="lnk" data-a="maya">Preguntas frecuentes</button></div>
+ ${CONFIG.packUrl?`<h2 class="sec">Sistemas adicionales</h2><div class="card"><h3 style="font-size:21px">Nutrición y Sueño</h3><p class="mut" style="margin:6px 0 12px">${CONFIG.packTexto}</p><a class="btn alt" target="_blank" rel="noopener" href="${CONFIG.packUrl}">Ver el pack</a></div>`:''}`+linea();
+ if(d>21)return top_()+portada()+avisos()+`<div class="card hoy"><span class="tag">Operación completada</span><h2>Misión cumplida, ${esc(S.nombre)}</h2><p class="q">Completaste los 21 días. Mira en Avance cuánto mejoraste y, si quieres, repite el plan en un nivel más alto.</p><button class="btn" data-a="tab" data-v="avance">Ver mis resultados</button><button class="btn alt" data-a="otra" style="margin-top:10px">Empezar otra ronda</button></div>`+fin;
  const p=PLAN[d-1],en=S.curso&&S.curso.d===d,hizoHoy=S.hechos[d-1]===hoyF()&&d>1&&S.ini!==''&&!S.saltado;
- return cab('Operación 21')+avisos()+`<div class="prog" role="progressbar" aria-valuenow="${nHechos()}" aria-valuemax="21" aria-label="Días completados"><i style="width:${nHechos()/21*100}%"></i></div><p class="mut sm" style="margin:6px 0 14px">${nHechos()} de 21 días completados</p>
- ${hizoHoy&&!en?`<div class="card">Ya cumpliste hoy, ${esc(S.nombre)}. Lo ideal es dejar la siguiente misión para mañana.</div>`:''}
- <div class="card hoy"><span class="mut">Día ${d} · ${p.k} · ${minutos(d)} min aprox.</span><h2>${p.t}</h2><p class="q">${p.q}</p><button class="btn" data-a="ir" data-v="${d}">${en?'Continuar misión':'Iniciar misión'}</button></div>
- <div class="card">${lista(d)}<p class="mut sm" style="margin:-6px 0 0">Toca un ejercicio para ver cómo se hace.</p></div>
- <div class="card"><b style="color:var(--oliva2)">Maya, instructora de campo</b><p style="margin:4px 0 2px">${MAYA[(d-1)%MAYA.length]}</p><button class="lnk" data-a="maya">Preguntas frecuentes</button></div>
- ${CONFIG.packUrl?`<div class="card"><h3 style="font-size:21px">Nutrición y Sueño</h3><p class="mut" style="margin:6px 0 12px">${CONFIG.packTexto}</p><a class="btn alt" target="_blank" rel="noopener" href="${CONFIG.packUrl}">Ver el pack</a></div>`:''}`}
-function vPlan(){const n=sig();return cab('Tu plan')+[1,2,3].map(w=>`<h2 class="sem">Semana ${w}: ${['aprende la técnica','sube la exigencia','fase final'][w-1]}</h2><div class="dias">${PLAN.filter(d=>d.wk===w).map(d=>`<button class="dia ${S.hechos[d.d]?'ok':''} ${d.d===n?'now':''} ${d.rest?'rest':''}" data-a="dia" data-v="${d.d}" aria-label="Día ${d.d}, ${d.t}${S.hechos[d.d]?', completado':''}">${d.d}<small>${S.hechos[d.d]?'✓':d.rest?'Pausa':d.test?'Prueba':''}</small></button>`).join('')}</div>`).join('')+`<p class="mut" style="margin-top:18px">Toca un día para ver sus ejercicios.</p>`}
-function vDia(d){const p=PLAN[d-1],n=sig(),ok=S.hechos[d];sheet(`<h2>Día ${d}: ${p.t}</h2><p class="mut" style="margin:4px 0 14px">${p.k} · ${minutos(d)} min aprox.</p>${lista(d)}${ok||d===n?`<button class="btn" data-a="ir" data-v="${d}">${ok?'Repetir misión':'Iniciar misión'}</button>`:`<p class="mut" style="margin-bottom:10px">Se abre al terminar el día ${d-1}.</p><button class="btn alt" data-a="salta" data-v="${d}">Ya hice los días anteriores</button>`}`)}
+ return top_()+portada()+avisos()+`${hizoHoy&&!en?`<div class="card">Ya cumpliste hoy, ${esc(S.nombre)}. Lo ideal es dejar la siguiente misión para mañana.</div>`:''}
+ <div class="card hoy"><span class="tag">${en?'Misión en curso':'Misión activa'} · Día ${d2(d)}</span><h2>${p.t}</h2><p class="dat">${p.k} · ${minutos(d)} min · ${mision(d,S).length} objetivos</p><p class="q">${p.q}</p><button class="btn" data-a="ir" data-v="${d}">${PLAY}${en?'Continuar misión':'Iniciar misión'}</button><button class="btn alt" data-a="dia" data-v="${d}" style="margin-top:10px">Ver ejercicios</button></div>`+fin}
+function vDia(d){const p=PLAN[d-1],n=sig(),ok=S.hechos[d];sheet(`<p class="ey">Día ${d2(d)}</p><h2 style="margin:2px 0 8px">${p.t}</h2><span class="tag">${p.k}</span><div class="tres"><div class="caja"><small>Duración</small><b>${minutos(d)} min</b></div><div class="caja"><small>Ejerc.</small><b>${mision(d,S).length}</b></div><div class="caja"><small>Semana</small><b>${p.wk} de 3</b></div></div><p class="ey">Resumen de campo</p><p class="cita">${p.q}</p><p class="ey" style="margin-bottom:8px">Objetivos primarios</p>${lista(d)}${ok||d===n?`<button class="btn" data-a="ir" data-v="${d}">${PLAY}${ok?'Repetir misión':S.curso&&S.curso.d===d?'Continuar misión':'Iniciar misión'}</button>`:`<p class="mut" style="margin-bottom:10px">Se abre al terminar el día ${d-1}.</p><button class="btn alt" data-a="salta" data-v="${d}">Ya hice los días anteriores</button>`}`)}
 function vEx(){const G=['Todos','Empuje','Piernas','Abdomen','Espalda','Cardio','Movilidad','Recuperación'];const L=Object.keys(EX).filter(i=>filtro==='Todos'?!EX[i].m:EX[i].g===filtro);return cab('Ejercicios')+`<div class="filt">${G.map(g=>`<button class="${g===filtro?'on':''}" data-a="filt" data-v="${g}" aria-pressed="${g===filtro}">${g}</button>`).join('')}</div><p class="mut sm" style="margin-bottom:6px">${L.length} ejercicios</p><ul class="lista">${L.map(i=>`<li><button class="fila" data-a="ex" data-v="${i}"><span class="th">${figStatic(i)}</span><span><b>${EX[i].n}</b><span class="mut sm">${EX[i].g}${EX[i].pr?' · usa '+EX[i].pr:''}</span></span></button></li>`).join('')}</ul>`}
 function graf(){const P=S.peso;if(P.length<2)return'';const k=P.map(p=>p.kg),mi=Math.min(...k)-1,ma=Math.max(...k)+1,X=i=>34+i*(256/(P.length-1)),Y=v=>12+(ma-v)/(ma-mi)*92;return`<svg viewBox="0 0 300 126" style="width:100%;margin:8px 0" role="img" aria-label="Tu peso de ${k[0]} a ${k[k.length-1]} kilos"><g stroke="var(--line)"><path d="M34 12H290M34 104H290"/></g><g fill="var(--mut)" font-size="11"><text x="0" y="16">${ma.toFixed(0)}</text><text x="0" y="108">${mi.toFixed(0)}</text></g><polyline fill="none" stroke="var(--oliva2)" stroke-width="2.5" points="${P.map((p,i)=>X(i).toFixed(1)+','+Y(p.kg).toFixed(1)).join(' ')}"/>${P.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.kg).toFixed(1)}" r="3.5" fill="var(--oliva2)"/>`).join('')}</svg>`}
 const TN={squat:['Sentadillas en 1 minuto',''],pushup:['Flexiones seguidas',''],plank:['Plancha',' s']};
@@ -479,19 +543,19 @@ function tabla(){const a=S.prueba[1]||{},b=S.prueba[21]||{};return`<table><thead
 function vAv(){const u=S.peso[S.peso.length-1];return cab('Tu avance')+`<div class="card"><h3 style="font-size:21px;margin-bottom:8px">Tu prueba</h3>${tabla()}${S.prueba[21]&&S.prueba[1]?`<button class="btn alt" data-a="comparte" style="margin-top:12px">Compartir mi resultado</button>`:`<p class="mut sm" style="margin-top:10px">Mides lo mismo el día 1 y el día 21.</p>`}</div>
  <div class="card"><h3 style="font-size:21px">Tu peso</h3>${u?`<p class="mut">Último registro: ${u.kg} kg</p>`:'<p class="mut">Opcional. Regístralo una vez por semana.</p>'}${graf()}<label for="kg">Peso de hoy (kg)</label><div class="dos" style="margin-top:0"><input id="kg" class="in" type="number" inputmode="decimal" step="0.1" min="30" max="300"><button class="btn" data-a="peso">Guardar</button></div></div>
  <div class="card"><h3 style="font-size:21px">Guarda tu avance</h3><p class="mut" style="margin:6px 0 12px">Tu avance vive en este celular. Copia tu código para pasarlo a otro o recuperarlo si borras los datos.</p><button class="btn alt" data-a="copia">Copiar mi código</button><button class="btn alt" data-a="codigo" style="margin-top:10px">Tengo un código</button></div>`}
-const IC={hoy:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',ej:'<path d="M3 12h18M6 8v8M18 8v8"/>',avance:'<path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/>'};
-$('nav').innerHTML='<div>'+[['hoy','Misión'],['plan','Plan'],['ej','Ejercicios'],['avance','Avance']].map(([k,t])=>`<button data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</button>`).join('')+'</div>';
-function pinta(){run=null;clearInterval(tk);duerme();cierra(1);if(!S.perfil){alta();return}app.className='';$('nav').hidden=false;document.querySelectorAll('nav button').forEach(b=>{const o=b.dataset.v===tab;b.classList.toggle('on',o);o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});app.innerHTML={hoy:vHoy,plan:vPlan,ej:vEx,avance:vAv}[tab]();scrollTo(0,0)}
+const IC={yo:'<circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',ej:'<path d="M3 12h18M6 8v8M18 8v8"/>',avance:'<path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/>',maya:'<path d="M5 5h14v11h-8l-4 4v-4H5z"/>'};
+$('nav').innerHTML='<div>'+[['yo','Perfil','ajustes'],['ej','Ejercicios'],['hoy'],['avance','Avance'],['maya','Maya','maya']].map(([k,t,a])=>k==='hoy'?'<button class="cen" data-a="tab" data-v="hoy" aria-label="Misión de hoy"><span id="nd"></span></button>':`<button data-a="${a||'tab'}" ${a?'':`data-v="${k}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${t}</button>`).join('')+'</div>';
+function pinta(){run=null;clearInterval(tk);duerme();cierra(1);if(!S.perfil){alta();return}app.className='';$('nav').hidden=false;$('#nd').textContent=sig()>21?'✓':d2(sig());document.querySelectorAll('nav button').forEach(b=>{const o=b.dataset.v===tab;b.classList.toggle('on',o);o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});app.innerHTML={hoy:vHoy,ej:vEx,avance:vAv}[tab]();scrollTo(0,0)}
 /* ===== MISIÓN EN CURSO ===== */
 let run=null,tk=0;
 function ir(d){cierra(1);const L=mision(d,S),c=S.curso&&S.curso.d===d&&S.curso.i<L.length?S.curso:null;run={d,L,i:c?c.i:0,s:c?Math.min(c.s,L[c.i].sets-1):0,cal:c?c.cal:(PLAN[d-1].rest?1:0),w:0,lado:0};$('nav').hidden=true;app.className='play';despierta();guardaC();paso()}
 const guardaC=()=>{S.curso={d:run.d,i:run.i,s:run.s,cal:run.cal};save()};
 function cuenta(seg,cada,fin){clearInterval(tk);const r={fin:Date.now()+seg*1000,p:null};let u=-1;const f=()=>{if(r.p!=null)return;const q=Math.max(0,Math.ceil((r.fin-Date.now())/1000));if(q!==u){u=q;cada(q);if(q>0&&q<4)pip(660,.09)}if(q<=0){clearInterval(tk);pip(1040,.35);vib([120,60,120]);fin()}};r.pausa=()=>{if(r.p==null)r.p=r.fin-Date.now();else{r.fin=Date.now()+r.p;r.p=null}return r.p!=null};r.mas=s=>{r.fin+=s*1000;f()};tk=setInterval(f,150);f();run.r=r;return r}
-const cabT=t=>`<div class="bar"><button class="chip" data-a="salir" aria-label="Salir de la misión">✕ Salir</button><span class="mut">${t}</span><button class="chip" data-a="son" aria-pressed="${!!S.son}">${S.son?'Sonido sí':'Sonido no'}</button></div>`;
+const cabT=t=>{const n=run.L.length,p=run.cal?Math.round((run.i+run.s/((run.L[run.i]||{}).sets||1))/n*100):0;return`<div class="bar"><button class="chip" data-a="salir" aria-label="Salir de la misión">✕ Salir</button><span class="mut">${t}</span><button class="chip" data-a="son" aria-pressed="${!!S.son}">${S.son?'Sonido sí':'Sonido no'}</button></div><div class="fl dat" style="margin-top:0"><span>${run.i}/${n} ejercicios</span><span>${p}%</span></div><div class="prog" style="margin-bottom:12px"><i style="width:${p}%"></i></div>`};
 function paso(){clearInterval(tk);if(!run.cal){calent();return}const m=run.L[run.i],e=EX[m.id];if(m.test){prueba(m,e);return}
  const tiempo=e.u==='seg',lado=e.s&&tiempo;
  app.innerHTML=cabT(`Ejercicio ${run.i+1} de ${run.L.length}`)+`<div class="esc"></div><h2>${e.n}</h2>${e.pr?`<p class="mut">Necesitas ${e.pr}</p>`:''}<div class="series" aria-hidden="true">${Array.from({length:m.sets},(_,k)=>`<i class="${k<run.s?'ok':k===run.s?'now':''}"></i>`).join('')}</div>
- <div class="meta"><span class="d">${m.val}</span><span>${tiempo?'segundos':'repeticiones'}${e.s?' por lado':''}${lado?`<br><span class="mut">Lado ${run.lado?'izquierdo':'derecho'}</span>`:m.sets>1?`<br><span class="mut">Serie ${run.s+1} de ${m.sets}</span>`:''}</span></div>
+ <div class="tres"><div class="caja"><small>Serie</small><b>${run.s+1} de ${m.sets}</b></div><div class="caja"><small>${tiempo?'Segundos':'Reps'}</small><b>${m.val}</b></div><div class="caja"><small>${e.s?'Por lado':'Descanso'}</small><b>${lado?(run.lado?'Izquierdo':'Derecho'):e.s?'Sí':m.rest+' s'}</b></div></div>
  <div id="acc"><button class="btn" data-a="${tiempo?'cron':'hecho'}">${tiempo?'Iniciar tiempo':m.sets>1?'Terminé la serie':'Terminé'}</button></div><div class="dos">${run.i||run.s?'<button class="btn alt" data-a="prev">Anterior</button>':''}<button class="btn alt" data-a="omite">Pasar al siguiente</button></div><details><summary>Cómo hacerlo bien</summary>${guia(m.id)}</details>`;demo($('.esc'),m.id);scrollTo(0,0)}
 function cron(seg,fin){const a=$('#acc');a.innerHTML='<p class="mut" style="text-align:center">Prepárate</p><div class="reloj" id="rj">3</div>';cuenta(3,q=>$('#rj').textContent=q,()=>{a.innerHTML=`<div class="reloj" id="rj" role="timer"></div><button class="btn alt" data-a="pausa">Pausar</button>`;cuenta(seg,q=>$('#rj').textContent=mmss(q),fin)})}
 function calent(){const id=WARM[run.w];app.innerHTML=cabT('Calentamiento '+(run.w+1)+' de '+WARM.length)+`<div class="esc"></div><h2>${EX[id].n}</h2><p class="mut">${EX[id].c.join(' ')}</p><div id="acc" style="margin-top:14px"><button class="btn" data-a="cron">Iniciar ${EX[id].b} segundos</button></div><div class="dos"><button class="btn alt" data-a="nocal">Omitir calentamiento</button></div>`;demo($('.esc'),id);scrollTo(0,0)}
