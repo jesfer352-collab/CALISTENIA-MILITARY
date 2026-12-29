@@ -501,8 +501,8 @@ function figPlay(el,id){cancelAnimationFrame(figRAF);const t0=performance.now();
 
 /* ===== CONFIGURACIÓN (editable) ===== */
 const CONFIG={
- packUrl:'',                 /* enlace del pack Nutrición + Sueño; vacío = no se muestra */
- packTexto:'Plan de comidas y rutina de sueño para acompañar tus 21 días.',
+ packUrl:'https://pay.hotmart.com/M109264286D?sck=app_calistenia',                 /* enlace del pack Nutrición + Sueño; vacío = no se muestra */
+ packTexto:'Dos apps para acompañar tus 21 días: comidas sencillas con lista de compras, y una rutina para dormir mejor con respiración guiada.',
  soporte:''                  /* enlace de WhatsApp de soporte; vacío = no se muestra */
 };
 /* ===== GUARDADO ===== */
@@ -570,7 +570,7 @@ function linea(){const n=sig();return'<h2 class="sec">Línea de tiempo de misió
 function vHoy(){const d=sig(),fin=`<h2 class="sec">Evolución de medidas</h2><div class="card">${S.peso.length>1?graf():`<p class="mut" style="text-align:center;padding:10px 0 16px">${S.peso.length?'Último registro: '+S.peso[0].kg+' kg. Con otro más verás tu evolución.':'No hay medidas registradas.'}</p>`}<button class="btn ol" data-a="tab" data-v="avance">Registrar medidas</button></div>
  <h2 class="sec">Bono: tu plan para la pared</h2><div class="card"><h3 style="font-size:21px">Tus 21 días para imprimir</h3><p class="mut" style="margin:6px 0 12px">Crea tu PDF táctico con tu nombre, tu meta y la foto de cada ejercicio. Imprímelo y marca cada misión cumplida.</p><button class="btn alt" data-a="bono">Crear mi PDF</button></div>
  <h2 class="sec">Instructora de campo</h2><div class="card"><b style="color:var(--oliva2)">Maya</b><p style="margin:4px 0 2px">${MAYA[(Math.min(d,21)-1)%MAYA.length]}</p><button class="lnk" data-a="maya">Preguntas frecuentes</button></div>
- ${CONFIG.packUrl?`<h2 class="sec">Sistemas adicionales</h2><div class="card"><h3 style="font-size:21px">Nutrición y Sueño</h3><p class="mut" style="margin:6px 0 12px">${CONFIG.packTexto}</p><a class="btn alt" target="_blank" rel="noopener" href="${CONFIG.packUrl}">Ver el pack</a></div>`:''}`+linea();
+ ${CONFIG.packUrl?`<h2 class="sec">Sistemas adicionales</h2><div class="card"><span class="tag">Opcional</span><h3 style="font-size:21px;margin-top:10px">Pack Sueño + Nutrición</h3><p class="mut" style="margin:6px 0 12px">${CONFIG.packTexto}</p><a class="btn alt" target="_blank" rel="noopener" href="${CONFIG.packUrl}">Ver el pack · US$ 3.99</a><p class="mut sm" style="margin-top:10px">Pago único. Si ya lo compraste, ábrelo desde tu área de miembros.</p></div>`:''}`+linea();
  if(d>21)return top_()+portada()+avisos()+`<div class="card hoy"><span class="tag">Operación completada</span><h2>Misión cumplida, ${esc(S.nombre)}</h2><p class="q">Completaste los 21 días. Mira en Avance cuánto mejoraste y, si quieres, repite el plan en un nivel más alto.</p><button class="btn" data-a="tab" data-v="avance">Ver mis resultados</button><button class="btn alt" data-a="otra" style="margin-top:10px">Empezar otra ronda</button></div>`+fin;
  const p=PLAN[d-1],en=S.curso&&S.curso.d===d,hizoHoy=S.hechos[d-1]===hoyF()&&d>1&&S.ini!==''&&!S.saltado;
  return top_()+portada()+avisos()+`${hizoHoy&&!en?`<div class="card">Ya cumpliste hoy, ${esc(S.nombre)}. Lo ideal es dejar la siguiente misión para mañana.</div>`:''}
