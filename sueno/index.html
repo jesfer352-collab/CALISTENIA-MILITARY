@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sueño 21 noches · Calistenia Military</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b110b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b110b;--panel:#121b12;--panel2:#182318;--line:#2a3829;--txt:#eef1e4;--mut:#a3b096;--faint:#8a977e;--oliva:#8fa656;--oliva2:#b7cf7c;--crema:#e9ecdc;--rojo:#e08a6a;--ambar:#dbb24c;
+--piel:#dcb78f;--lejos:#8d7355;--short:#4b5d44;--short2:#35432f;--bota:#a58b5a;--bota2:#6d5c3c;--polo:#7d9150;--piso:#3a4636;--caja:#8a6b3e}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.45 Rajdhani,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+h1,h2,h3,.d{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--oliva2);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;padding:0 16px 104px}
+.mono{font-family:"Share Tech Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}.sm{font-size:15px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.bar h1{font-size:19px;text-transform:uppercase}
+.chip{font-size:14px;color:var(--oliva2);border:1px solid var(--line);border-radius:4px;padding:5px 10px;white-space:nowrap;min-height:34px;display:inline-flex;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 18px;border-radius:5px;background:var(--crema);color:#141a10;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:18px;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--txt);font-size:16px;font-weight:500;min-height:48px}
+.btn[disabled]{opacity:.4}
+.lnk{color:var(--oliva2);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 0}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--oliva);transition:width .4s}
+.fig{display:block;width:100%;height:100%}
+.hoy h2{font-size:32px;margin:6px 0 6px}
+.hoy .q{margin:10px 0 16px;color:var(--mut)}
+.lista{list-style:none;padding:0;margin:0 0 18px}
+.lista li{border-top:1px solid var(--line)}
+.fila{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;min-height:64px}
+.th{flex:none;width:72px;height:54px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.fila b{display:block;font-weight:600;font-size:17px;line-height:1.2}
+.fila .r{margin-left:auto;color:var(--oliva2);white-space:nowrap;font-size:15px;padding-left:6px}
+.sem{font-size:16px;color:var(--mut);margin:20px 0 10px;font-family:Rajdhani,sans-serif;font-weight:600}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dia{min-width:0;padding:0;aspect-ratio:1/1.12;border:1px solid var(--line);border-radius:5px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:20px;line-height:1.1;color:var(--mut)}
+.dia small{font:500 11px/1.1 Rajdhani,sans-serif;margin-top:3px;min-height:12px}
+.dia.ok{background:#22301c;color:var(--oliva2);border-color:#3d5230}
+.dia.now{border:2px solid var(--crema);color:var(--txt)}
+.dia.rest{border-style:dashed}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e160e;border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:480px;margin:0 auto;display:flex}
+nav button{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--faint)}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--oliva2)}
+.esc{background:radial-gradient(ellipse at 50% 85%,#22301f,#121a12 70%);border:1px solid var(--line);border-radius:6px;aspect-ratio:200/140;overflow:hidden;position:relative}
+.th img{display:block;width:100%;height:100%;object-fit:cover}.esc .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.esc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.esc video.on{opacity:1}
+.play{padding-bottom:20px!important}
+.play h2{font-size:27px;margin:14px 0 2px}
+.series{display:flex;gap:6px;margin:12px 0}.series i{flex:1;height:7px;border-radius:3px;background:var(--line)}.series i.ok{background:var(--oliva)}.series i.now{background:var(--crema)}
+.meta{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}.meta .d{font-size:46px;line-height:1}
+.reloj{font-size:78px;text-align:center;line-height:1;margin:12px 0;font-family:"Share Tech Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.dos{display:flex;gap:10px;margin-top:10px}.dos>*{flex:1}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}summary{min-height:46px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--oliva2);list-style:none}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"–"}summary::-webkit-details-marker{display:none}
+ol.pasos{padding-left:22px;margin:0 0 10px}ol.pasos li{margin-bottom:6px}
+.nota{margin-top:8px}.nota b{color:var(--ambar);font-weight:600}.nota.e b{color:var(--oliva2)}
+.ov{position:fixed;inset:0;background:#040704cc;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0;width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:25px;margin-right:48px}
+.x{float:right;width:44px;height:44px;margin:-8px -8px 0 0;font-size:26px;text-align:center;color:var(--mut)}
+.op{display:block;width:100%;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px;background:var(--panel);min-height:62px}
+.op b{display:block;font-size:18px;font-weight:600}.op.on{border-color:var(--oliva2);background:#1c281a}
+.in{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:12px 14px;min-height:52px;font-size:19px}
+.in::placeholder{color:var(--faint)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.alta{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:20px 0}
+.alta h1{font-size:32px;margin:26px 0 8px}.alta .fin{margin-top:auto;padding-top:22px}
+.filt{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}.filt::-webkit-scrollbar{display:none}.filt button{border:1px solid var(--line);border-radius:4px;padding:8px 14px;min-height:44px;white-space:nowrap;color:var(--mut);font-weight:600}.filt button.on{background:var(--crema);color:#141a10}
+table{width:100%;border-collapse:collapse}td+td,th{white-space:nowrap}td+td,th+th{padding-left:10px}td.mono{font-size:15px}td,th{padding:10px 0;border-top:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--mut);border:0;font-size:15px}
+.av{background:#2b2411;border:1px solid #5b4a1b;border-radius:6px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+.cod{word-break:break-all;background:var(--panel2);border-radius:5px;padding:12px;font-size:13px;margin:10px 0;max-height:110px;overflow:auto}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--crema);color:#141a10;border-radius:5px;padding:11px 18px;font-weight:600;z-index:40;max-width:90vw;text-align:center}
+@media(max-width:350px){.reloj{font-size:62px}.dia{font-size:17px}.dia small{font-size:10px}}
+/* ===== ESTILO TÁCTICO ===== */
+body{background:var(--bg) radial-gradient(circle at 50% 0%,#141f14,#0a0f0a 60%) no-repeat;background-attachment:fixed}
+.card,.op,.sheet,.esc,.in,.btn,.chip,.dia,.th,.filt button{border-radius:2px}
+.sheet{border-radius:10px 10px 0 0}
+.btn{background:linear-gradient(180deg,#eff1e7,#d6dac8);text-transform:uppercase;letter-spacing:.04em}
+.btn.alt{background:none;letter-spacing:.03em}
+.btn.ol{background:#52622f;border:1px solid var(--oliva);color:#eff1e7}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.card{position:relative}#app,.sheet{overflow-wrap:anywhere}
+.card::before,.card::after{content:"";position:absolute;width:10px;height:10px;pointer-events:none}
+.card::before{top:6px;left:6px;border-top:2px solid var(--crema);border-left:2px solid var(--crema)}
+.card::after{bottom:6px;right:6px;border-bottom:2px solid var(--crema);border-right:2px solid var(--crema)}
+.card.hoy{border-color:#52622f;background:linear-gradient(135deg,#182315,#0c130c);padding:20px 18px}
+.card.hoy h2{font-size:29px;margin:12px 0 4px}
+.ey{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.14em;color:var(--oliva2);text-transform:uppercase}
+.tag{display:inline-block;background:#52622f;color:#eff1e7;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px}
+.dat{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;color:var(--mut);text-transform:uppercase}
+.sec{display:flex;align-items:center;gap:8px;font:400 14px/1.3 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:24px 0 11px}
+.sec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--oliva);flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.yo{padding:0;display:flex;align-items:center;gap:10px;min-width:0;min-height:46px}
+.yo .ava{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #52622f;display:grid;place-items:center;color:var(--oliva2)}
+.ava svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.yo .nm{min-width:0}.yo b{display:block;font:600 17px/1.2 Oswald,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cajas{display:flex;gap:8px;flex:none}
+.caja{border:1px solid var(--line);min-width:58px;padding:6px 8px;text-align:center}
+.caja b{display:block;font:600 16px/1.2 Oswald,sans-serif}.caja b i{font-style:normal;font-size:12px}
+.caja small{display:block;font:400 12px/1.2 "Share Tech Mono",ui-monospace,monospace;color:var(--faint);text-transform:uppercase}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.tres .caja{min-width:0;padding:10px 4px;background:#0c130c}.tres .caja b{font-size:19px}
+.portada{position:relative;overflow:hidden;margin:0 -16px 16px;padding:26px 16px 14px;background:#0a0f0a url(../portada.jpg) 50% 14%/cover}
+.portada::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0f0ae0 5%,#0a0f0a70 55%,#0a0f0a40),linear-gradient(180deg,transparent 35%,#0a0f0a)}
+.portada::after,.alta.ini::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#9fc2748c,transparent);animation:scan 4.5s linear infinite;pointer-events:none}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(420px)}}
+.portada>*{position:relative;z-index:1}
+.portada h1{font-size:42px;font-weight:700;line-height:1;margin:6px 0 10px}
+.sub{display:flex;align-items:center;gap:8px;color:var(--oliva2);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14px}.sub::before{content:"";width:20px;height:1px;background:currentColor}
+.fl{display:flex;justify-content:space-between;margin:8px 0 5px}
+.portada .fl:first-of-type{margin-top:46px}
+.prog{border-radius:0;background:#182318;border:1px solid var(--line);height:8px}.prog i{background:linear-gradient(90deg,#62753a,var(--oliva2))}
+.linea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.linea .card{margin:0;padding:18px 14px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.linea .card b{font:700 20px/1.2 Oswald,sans-serif}.linea .card .dat{line-height:1.3}
+.linea .card .tp{color:var(--oliva2)}
+.linea .now{border-color:var(--oliva);background:linear-gradient(135deg,#1c2a18,#0f170f)}
+.linea .lock{background:#0d140d}.linea .lock b,.linea .lock .tp{color:var(--faint)}.linea .lock .dat{color:var(--faint)}.linea .lock::before,.linea .lock::after{border-color:#46543f}
+.linea .ic{position:absolute;top:10px;right:10px;width:16px;height:16px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.linea .ok .ic{stroke:var(--oliva2)}
+.cita{border:1px solid var(--line);background:#0c130c;padding:12px 14px;color:var(--mut);font-style:italic;margin:8px 0 16px}
+nav{background:#0e160ef5}nav div{align-items:flex-end}
+nav button{font:400 12px/1 "Share Tech Mono",ui-monospace,monospace;text-transform:uppercase;gap:6px;min-width:0}
+nav .cen{flex:none;width:70px;min-height:60px;justify-content:flex-start}
+nav .cen span{width:56px;height:56px;margin-top:-20px;border-radius:50%;border:2px solid var(--oliva);background:var(--bg);display:grid;place-items:center;font:700 20px/1 Oswald,sans-serif;color:var(--oliva2)}
+nav .cen.on span{box-shadow:0 0 14px #8fa65666}
+.bar h1{font-size:22px}
+.alta h1{text-transform:uppercase}.alta .ey{margin-top:22px}.alta .ey+h1{margin-top:6px}
+.alta.ini{position:relative;overflow:hidden;margin:0 -16px;padding:20px 16px;background:linear-gradient(180deg,#0a0f0a55,#0a0f0a 62%),url(../portada.jpg) 50% 0/100% auto no-repeat}
+.alta.ini h1{font-size:50px;font-weight:700;line-height:1;margin-top:150px!important}
+.op b{font-family:Oswald,sans-serif}
+.esc.v{aspect-ratio:16/9}
+.esc::after{content:"● DEMO";position:absolute;left:10px;top:9px;font:400 13px/1 "Share Tech Mono",ui-monospace,monospace;color:var(--rojo);letter-spacing:.06em;pointer-events:none}
+@media(max-width:350px){.portada h1{font-size:36px}.caja{min-width:50px}nav button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.portada::after,.alta.ini::after{animation:none;display:none}}
+
+/* ===== PACK ===== */
+.tt{font-size:25px;margin:2px 0 0}.alta.ini h1{margin-top:90px!important;font-size:46px}
+.ck{flex:none;width:44px;height:44px;border:1px solid var(--oliva);display:grid;place-items:center;font-size:22px;color:var(--oliva2);background:#0c130c}.ck.on{background:#52622f;color:#eff1e7}
+.pl{flex:1;min-width:0;min-height:52px;text-align:left}.pl .dat{display:block}.fila b{text-align:left}.cp.ya b{text-decoration:line-through;color:var(--mut)}
+a.btn{text-decoration:none}.btn+.btn{margin-top:10px}.card td+td{white-space:normal}textarea.in{font-size:16px}input[type=time]{color-scheme:dark}
+.graf{position:relative;height:120px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--line);margin-top:12px}.graf i{flex:1;background:#7d6a3c;min-width:0}.graf i.b{background:var(--oliva2)}.graf u{position:absolute;left:0;right:0;bottom:70%;border-top:1px dashed var(--crema)}
+.globo{position:relative;height:210px;display:grid;place-items:center;margin-top:12px}.globo div{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#52622f,#22301c);border:2px solid var(--oliva);transform:scale(.5)}.globo span{position:absolute;font:600 22px Oswald,sans-serif}
+#gr{font-size:46px}.top+.op{margin-top:16px}.sheet .q{margin-top:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Secciones" hidden><div><button data-t="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Hoy</button><button data-t="sue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Rutina</button><button data-t="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Más</button></div></nav>
+<script>
+const MODO='sueno';
+/* ===== INGREDIENTES: nombre, sección, unidad, tipo (P proteína, C grano o tubérculo, V verdura, G grasa, F fruta) ===== */
+const I={
+huevo:['Huevos','Refrigerador','pza','P'],leche:['Leche o bebida de soya','Refrigerador','taza',''],yogur:['Yogur natural sin azúcar','Refrigerador','taza','P'],queso:['Queso fresco','Refrigerador','g','P'],
+pollo:['Pechuga o muslo de pollo sin piel','Carnes y pescado','g','P'],res:['Bistec de res','Carnes y pescado','g','P'],molida:['Carne molida de res','Carnes y pescado','g','P'],cerdo:['Lomo de cerdo','Carnes y pescado','g','P'],pescado:['Filete de pescado blanco','Carnes y pescado','g','P'],
+atun:['Atún en agua','Despensa','lata','P'],lenteja:['Lentejas secas','Despensa','taza','P'],frijol:['Frijoles (porotos) cocidos','Despensa','taza','P'],garbanzo:['Garbanzos cocidos','Despensa','taza','P'],
+avena:['Avena en hojuelas','Despensa','taza','C'],arroz:['Arroz crudo','Despensa','taza','C'],pasta:['Pasta seca','Despensa','g','C'],pan:['Pan integral','Despensa','reb','C'],tortilla:['Tortillas de maíz','Despensa','pza','C'],palomita:['Maíz para palomitas (canchita)','Despensa','taza','C'],mani:['Cacahuate (maní) sin sal','Despensa','cda','G'],aceite:['Aceite vegetal o de oliva','Despensa','cda','G'],
+papa:['Papas medianas','Verduras','pza','C'],camote:['Camote (batata)','Verduras','pza','C'],maiz:['Granos de elote (choclo)','Verduras','taza','C'],
+tomate:['Jitomates (tomates)','Verduras','pza','V'],cebolla:['Cebolla','Verduras','pza',''],ajo:['Ajo','Verduras','diente',''],zanahoria:['Zanahorias','Verduras','pza','V'],calabacita:['Calabacitas (zapallitos)','Verduras','pza','V'],lechuga:['Lechuga picada','Verduras','taza','V'],espinaca:['Espinaca','Verduras','taza','V'],repollo:['Repollo (col) picado','Verduras','taza','V'],brocoli:['Brócoli','Verduras','taza','V'],pimiento:['Pimiento (morrón)','Verduras','pza','V'],ejote:['Ejotes (vainitas)','Verduras','taza','V'],pepino:['Pepino','Verduras','pza','V'],champi:['Champiñones','Verduras','g','V'],arveja:['Chícharos (arvejas)','Verduras','taza','V'],
+aguacate:['Aguacate (palta)','Frutas','pza','G'],platano:['Plátano','Frutas','pza','F'],papaya:['Papaya u otra fruta de temporada','Frutas','taza','F'],manzana:['Manzana','Frutas','pza','F'],limon:['Limones','Frutas','pza','']
+};
+/* ===== PLATOS: nombre, minutos, ingredientes para 1 persona, pasos, [cambio sin carne: quita, pone, nombre nuevo, nombre de la proteína] =====
+   {P} se cambia por la proteína del plato */
+const D={
+b1:['Avena con plátano y cacahuate',10,'avena .5,leche 1,platano 1,mani 1',['Cocina la avena con la leche a fuego bajo, 5 minutos, sin dejar de mover.','Sirve con el plátano en rodajas y el cacahuate encima.']],
+b2:['Huevos a la mexicana con tortillas',12,'huevo 2,tomate 1,cebolla .25,tortilla 2,aceite .5',['Sofríe la cebolla y el jitomate picados, 3 minutos.','Agrega los huevos batidos y mueve hasta que cuajen.','Sirve con las tortillas calientes.']],
+b3:['Yogur con fruta y avena',5,'yogur 1,papaya 1,avena .25',['Pica la fruta.','Pon el yogur en un tazón y agrega la fruta y la avena.']],
+b4:['Pan con aguacate y huevo',10,'pan 2,aguacate .5,huevo 2,limon .5',['Cuece los huevos 10 minutos en agua hirviendo, o hazlos a la plancha.','Tuesta el pan y unta el aguacate con limón.','Pon el huevo encima.']],
+b5:['Quesadillas de champiñones con fruta',12,'tortilla 2,queso 40,champi 80,papaya 1',['Saltea los champiñones hasta que suelten su agua.','Rellena las tortillas con queso y champiñones y caliéntalas por ambos lados.','Acompaña con la fruta.']],
+b6:['Licuado de plátano y avena con huevo cocido',12,'leche 1,platano 1,avena .25,huevo 1',['Cuece el huevo 10 minutos.','Licúa la leche, el plátano y la avena.']],
+b7:['Omelette de espinaca y queso',10,'huevo 2,espinaca 1,queso 30,pan 1,aceite .5',['Saltea la espinaca 1 minuto.','Agrega los huevos batidos, pon el queso y dobla cuando cuaje.','Acompaña con el pan.']],
+b8:['Pan con frijoles, queso y jitomate',10,'pan 2,frijol .5,queso 40,tomate 1',['Machaca los frijoles y úntalos en el pan.','Agrega el queso y calienta en sartén tapado hasta que se funda.','Cubre con jitomate picado.']],
+b9:['Panqueques de avena y plátano',15,'avena .5,platano 1,huevo 2,aceite .5',['Licúa la avena, el plátano y los huevos.','Cocina porciones pequeñas en sartén, 2 minutos por lado.']],
+b10:['Pan con atún y jitomate',7,'pan 2,atun .5,tomate 1,limon .5',['Escurre el {P} y mézclalo con jitomate picado y limón.','Sirve sobre el pan tostado.'],['atun','garbanzo .5','Pan con garbanzos y jitomate','garbanzo machacado']],
+c1:['Pollo a la plancha con arroz y ensalada',30,'pollo 120,arroz .33,lechuga 2,tomate 1,limon .5,aceite 1',['Cocina el arroz con el doble de agua.','Cocina el {P} en sartén caliente hasta que esté bien hecho.','Sirve con la lechuga y el jitomate, con limón y aceite.'],['pollo','garbanzo 1','Garbanzos dorados con arroz y ensalada','garbanzo']],
+c2:['Lentejas guisadas con verduras',40,'lenteja .5,zanahoria 1,papa 1,tomate 1,cebolla .25,ajo 1',['Sofríe cebolla, ajo y jitomate.','Agrega las lentejas lavadas, la zanahoria y la papa en cubos y cubre con agua.','Cocina tapado hasta que todo esté suave, unos 30 minutos.']],
+c3:['Tacos de pescado con repollo',20,'pescado 130,tortilla 3,repollo 1.5,yogur .13,limon 1,aguacate .25',['Sazona el {P} con limón, sal y pimienta y cocínalo a la plancha.','Mezcla el repollo con el yogur y limón.','Arma los tacos y termina con aguacate.'],['pescado','frijol 1','Tacos de frijol con repollo','frijol']],
+c4:['Picadillo con verduras y arroz',35,'molida 120,papa 1,zanahoria 1,arveja .25,tomate 1,cebolla .25,arroz .25',['Cocina el arroz aparte.','Sofríe la cebolla y agrega la {P} hasta que esté lista.','Suma jitomate, papa, zanahoria y chícharos con un poco de agua y tapa 15 minutos.'],['molida','lenteja .5','Picadillo de lentejas con arroz','lenteja ya cocida']],
+c5:['Ensalada de atún con papa',25,'atun 1,papa 1,lechuga 2,tomate 1,maiz .25,aceite 1,limon .5',['Cuece la papa en cubos.','Mezcla con el {P}, la lechuga, el jitomate y el elote.','Adereza con aceite y limón.'],['atun','garbanzo 1','Ensalada de garbanzos con papa','garbanzo']],
+c6:['Frijoles con arroz, huevo y ensalada',25,'frijol 1,arroz .25,huevo 1,repollo 1,tomate 1,limon .5',['Cocina el arroz y calienta los frijoles.','Haz el huevo a la plancha.','Acompaña con repollo y jitomate con limón.']],
+c7:['Pollo con calabacita y elote',30,'pollo 120,calabacita 1,maiz .5,tomate 1,cebolla .25,tortilla 2',['Dora el {P} en trozos.','Agrega cebolla, jitomate, calabacita y elote.','Tapa y cocina 15 minutos. Sirve con tortillas.'],['pollo','frijol 1','Calabacitas con elote y frijoles','frijol cocido']],
+c8:['Bistec encebollado con papa y ensalada',30,'res 120,cebolla .5,papa 1,lechuga 2,tomate 1,aceite 1',['Cuece la papa en trozos.','Cocina el {P} en sartén caliente y agrega la cebolla en aros.','Sirve con la papa y la ensalada.'],['res','champi 150,huevo 2','Champiñones encebollados con huevo y papa','champiñón (y el huevo aparte)']],
+c9:['Pasta con pollo y brócoli',25,'pasta 70,pollo 100,brocoli 1.5,ajo 1,aceite 1',['Cuece la pasta y agrega el brócoli los últimos 3 minutos.','Dora el {P} con el ajo en el aceite.','Mezcla todo con un poco del agua de la pasta.'],['pollo','garbanzo .75','Pasta con garbanzos y brócoli','garbanzo']],
+c10:['Garbanzos con espinaca y arroz',25,'garbanzo 1,espinaca 2,tomate 1,cebolla .25,ajo 1,arroz .25',['Cocina el arroz.','Sofríe cebolla, ajo y jitomate y agrega los garbanzos con un chorrito de agua, 10 minutos.','Suma la espinaca al final y sirve con el arroz.']],
+c11:['Pescado con camote y ejotes',35,'pescado 140,camote 1,ejote 1,limon 1,aceite 1',['Cuece u hornea el camote en rodajas.','Cocina los ejotes al vapor, 6 minutos.','Haz el {P} a la plancha con limón.'],['pescado','garbanzo 1','Garbanzos dorados con camote y ejotes','garbanzo']],
+c12:['Arroz con pollo y verduras',40,'arroz .33,pollo 120,zanahoria 1,arveja .25,pimiento .5,cebolla .25,ajo 1',['Dora el {P} con cebolla, ajo y pimiento.','Agrega el arroz, la zanahoria, los chícharos y agua.','Tapa y cocina a fuego bajo 20 minutos.'],['pollo','garbanzo 1','Arroz con garbanzos y verduras','garbanzo']],
+c13:['Tostadas de tinga de pollo',30,'pollo 120,tomate 2,cebolla .5,tortilla 3,lechuga 1,yogur .13',['Cuece el {P} y deshébralo.','Sofríe la cebolla en tiras con el jitomate licuado y mezcla, 10 minutos.','Tuesta las tortillas en sartén y sirve con lechuga y yogur.'],['pollo','zanahoria 2,frijol .75','Tostadas de tinga de zanahoria y frijol','zanahoria rallada (y unta el frijol)']],
+c14:['Sopa de pollo con verduras y fideo',40,'pollo 100,zanahoria 1,calabacita 1,papa 1,pasta 30,ajo 1',['Hierve el {P} con ajo y sal, 15 minutos.','Agrega las verduras en cubos, 10 minutos.','Suma el fideo hasta que esté suave.'],['pollo','frijol 1','Sopa de frijol con verduras y fideo','frijol cocido']],
+c15:['Cerdo salteado con verduras y arroz',30,'cerdo 120,pimiento 1,brocoli 1,cebolla .25,arroz .33,aceite 1',['Cocina el arroz.','Saltea el {P} en tiras hasta que esté bien hecho.','Agrega las verduras 5 minutos y sirve con el arroz.'],['cerdo','huevo 2','Arroz salteado con huevo y verduras','huevo batido']],
+n1:['Sopa de verduras con huevo',25,'calabacita 1,zanahoria 1,tomate 1,papa .5,huevo 1',['Hierve las verduras en cubos, 15 minutos.','Rompe el huevo dentro de la sopa y tapa 4 minutos.']],
+n2:['Quesadillas con ensalada',12,'tortilla 2,queso 60,lechuga 2,tomate 1,limon .5',['Calienta las tortillas con el queso.','Acompaña con lechuga y jitomate con limón.']],
+n3:['Ensalada de garbanzos y pepino',10,'garbanzo 1,pepino 1,tomate 1,queso 30,limon 1,aceite 1',['Mezcla los garbanzos con el pepino y el jitomate picados.','Adereza con limón y aceite y termina con el queso.']],
+n4:['Huevos con calabacita',12,'huevo 2,calabacita 1,cebolla .25,tortilla 2,aceite .5',['Sofríe la cebolla y la calabacita, 5 minutos.','Agrega los huevos y mueve hasta que cuajen.','Sirve con tortillas.']],
+n5:['Crema de zanahoria con pan y queso',25,'zanahoria 2,papa .5,leche .5,cebolla .25,pan 1,queso 30',['Hierve la zanahoria, la papa y la cebolla hasta que estén suaves.','Licúa con la leche y calienta.','Sirve con el pan y el queso.']],
+n6:['Tostadas de atún',10,'tortilla 2,atun 1,tomate 1,lechuga 1,aguacate .25,limon .5',['Tuesta las tortillas en sartén.','Mezcla el {P} con jitomate y limón.','Sirve con lechuga y aguacate.'],['atun','frijol .75','Tostadas de frijol','frijol machacado']],
+n7:['Tortilla de papa y espinaca',25,'huevo 2,papa 1,espinaca 1,cebolla .25,aceite .5',['Cuece la papa en rodajas delgadas.','Sofríe la cebolla y la espinaca y suma la papa.','Agrega los huevos batidos y cocina por ambos lados.']],
+n8:['Pollo deshebrado con ensalada de repollo',20,'pollo 100,repollo 2,zanahoria 1,limon 1,tortilla 1,aceite 1',['Cuece el {P} y prepáralo en trozos pequeños.','Mezcla el repollo y la zanahoria rallada con limón y aceite.','Sirve con la tortilla.'],['pollo','garbanzo 1','Garbanzos con ensalada de repollo','garbanzo']],
+n9:['Sopa de lentejas con espinaca',35,'lenteja .33,zanahoria 1,espinaca 1,tomate 1,ajo 1',['Hierve las lentejas con zanahoria, jitomate y ajo, 25 minutos.','Agrega la espinaca al final.']],
+n10:['Sándwich de pollo y aguacate',10,'pan 2,pollo 80,aguacate .25,tomate 1,lechuga 1',['Cocina el {P} a la plancha, o usa el que sobró.','Arma el sándwich con el aguacate y las verduras.'],['pollo','huevo 2','Sándwich de huevo y aguacate','huevo']],
+n11:['Calabacitas rellenas de queso',30,'calabacita 2,queso 60,tomate 1,maiz .25',['Parte las calabacitas y saca un poco del centro.','Rellena con elote, jitomate y queso.','Cocina tapado en sartén con un poco de agua, 15 minutos.']],
+n12:['Frijoles con ensalada de pepino',12,'frijol 1,pepino 1,tomate 1,queso 30,tortilla 1,limon .5',['Calienta los frijoles.','Mezcla el pepino y el jitomate con limón.','Sirve con el queso y la tortilla.']],
+s1:['Manzana con cacahuate',2,'manzana 1,mani 1',['Corta la manzana y acompáñala con el cacahuate.']],
+s2:['Yogur con fruta',3,'yogur .5,papaya .5',['Mezcla el yogur con la fruta picada.']],
+s3:['Zanahoria y pepino con limón',5,'zanahoria 1,pepino .5,limon .5',['Corta en tiras y agrega limón.']],
+s4:['Huevo cocido',12,'huevo 1',['Cuece el huevo 10 minutos y pélalo.']],
+s5:['Plátano',1,'platano 1',['Listo para llevar.']],
+s6:['Palomitas naturales',7,'palomita .13,aceite .5',['Haz el maíz en olla tapada con el aceite, sin mantequilla.']],
+s7:['Papaya con limón',4,'papaya 1,limon .5',['Pica la fruta y agrega limón.']]
+};
+const MB=[1,2,3,4,8,9,7,6,5,1,2,3,10,9,4,8,6,7,5,3,2],MC=[1,2,3,4,6,7,14,5,9,10,12,8,11,2,13,15,6,7,1,3,12],MN=[1,2,3,4,9,10,11,7,6,5,8,12,1,2,4,3,10,9,7,11,6],MS=[1,2,3,5,4,7,6];
+const TIPS=['Come sentado y sin pantallas al menos una vez hoy.','Sirve primero las verduras: que ocupen la mitad del plato.','Ten agua a la vista. Es tu bebida principal.','Cocina arroz de más y guárdalo en el refrigerador para mañana.','Mastica con calma y para cuando te sientas satisfecho.','Revisa la lista de la próxima semana antes de ir al mercado.','Mañana empieza la semana 2. Repite el plato que más te gustó si quieres.','Deja verduras lavadas y picadas para dos días.','Si entrenas hoy, no te saltes la comida principal.','Las legumbres rinden mucho: cocina una olla y congela porciones.','¿Hambre entre comidas? Come la colación; no tienes que aguantarte.','Cambia el refresco por agua con limón.','Si comes fuera, busca una proteína, una verdura y un grano.','Dos semanas. Anota qué platos vas a conservar.','Congela lo que no usarás en dos días.','Usa hierbas, ajo y limón para dar sabor con menos sal.','Un día distinto no arruina el plan. Sigue en la próxima comida.','Invita a alguien a cocinar contigo.','Prueba una verdura que casi nunca compras.','Deja lista la comida de mañana antes de cenar.','Plan cumplido. Elige tus 7 platos favoritos y arma tu semana.'];
+/* ===== SUEÑO: 21 noches ===== */
+const NO=[['Fija tu hora de despertar','Pon la alarma a la misma hora todos los días, también el fin de semana. Es lo que ordena todo lo demás.'],
+['Luz por la mañana','Al despertar, abre la ventana o sal unos minutos. La luz le avisa a tu cuerpo que empezó el día.'],
+['Hora límite para la cafeína','Después de la hora que te marca la app, cambia café, té negro, refresco de cola y energizantes por agua.'],
+['Aviso para cerrar el día','Pon una alarma suave 45 minutos antes de dormir. Cuando suene, empieza tu rutina.'],
+['Baja las luces','En la última hora usa una lámpara en lugar de la luz del techo.'],
+['El celular duerme lejos','Cárgalo fuera del alcance de la cama. Si es tu alarma, déjalo al otro lado del cuarto.'],
+['Revisión de la semana 1','Mira tu registro. ¿Qué noche dormiste mejor? ¿Qué hiciste distinto?'],
+['Cuarto oscuro','Tapa la luz que entra por la ventana y las luces de los aparatos.'],
+['Cuarto fresco','Ventila antes de dormir y usa ropa de cama ligera si hace calor.'],
+['Menos ruido','Cierra puertas, usa tapones o un ventilador si hay ruido afuera.'],
+['La cama es para dormir','Saca de la cama el trabajo, las series y la comida.'],
+['Cena con tiempo','Termina de cenar a la hora que marca tu horario. Si te da hambre después, algo pequeño.'],
+['Baño tibio y ropa lista','Un baño tibio y dejar lista la ropa de mañana te ayudan a soltar pendientes.'],
+['Revisión de la semana 2','Compara tu promedio con el de la primera semana. Quédate con lo que te funcionó.'],
+['Descarga la cabeza','Escribe en papel lo que te preocupa y un solo primer paso para mañana.'],
+['Si no te duermes, levántate','Si pasan unos 20 minutos, ve a otro lugar con luz baja y vuelve cuando tengas sueño.'],
+['Siesta corta','Si la necesitas, que sea de unos 20 minutos y antes de media tarde.'],
+['Alcohol y sueño','El alcohol puede darte sueño, pero hace que descanses peor. Esta noche, sin alcohol.'],
+['Entrena con margen','Deja lo muy intenso lejos de la hora de dormir. Estirar suave sí ayuda.'],
+['Tu versión corta','Arma una rutina de 10 minutos para los días difíciles: luces bajas, celular lejos y respiración.'],
+['Rutina propia','Terminaste las 21 noches. Elige los 3 hábitos que más te sirvieron y sigue con ellos.']];
+const HB=[['caf','Sin cafeína después de la hora límite'],['cena','Cené con tiempo'],['luz','Bajé las luces'],['cel','Dejé el celular lejos de la cama'],['cuarto','Cuarto oscuro, fresco y en silencio'],['resp','Hice la respiración']];
+/* Pasos propios de la versión sin carne (reemplazan el paso que tiene {P}) */
+const SP={b10:'Machaca los garbanzos con jitomate picado y limón.',c1:'Dora los garbanzos en sartén con el aceite, 8 minutos.',c3:'Calienta los frijoles con sal, pimienta y limón y machácalos un poco.',c4:'Hierve las lentejas 25 minutos y escúrrelas. Sofríe la cebolla y agrégalas.',c5:'Mezcla con los garbanzos, la lechuga, el jitomate y el elote.',c7:'Calienta los frijoles en sartén.',c8:'Dora los champiñones en sartén caliente y agrega la cebolla en aros. Haz los huevos a la plancha.',c9:'Dora los garbanzos con el ajo en el aceite.',c11:'Dora los garbanzos en sartén, 8 minutos, y agrega el limón.',c12:'Sofríe los garbanzos con cebolla, ajo y pimiento.',c13:'Ralla la zanahoria. Calienta los frijoles y machácalos para untarlos en las tortillas.',c14:'Hierve los frijoles en agua con ajo y sal, 5 minutos.',c15:'Haz los huevos revueltos, córtalos en trozos y resérvalos para el final.',n6:'Calienta los frijoles, machácalos y mézclalos con jitomate y limón.',n8:'Dora los garbanzos en sartén, 8 minutos.',n10:'Haz los huevos a la plancha.'};
+const NUT=MODO==='nutricion',NOM=NUT?'Nutrición':'Sueño',KEY='calistenia_'+MODO+'21',$=s=>document.querySelector(s),app=$('#app'),nav=$('nav');
+const HORA=/^([01]\d|2[0-3]):[0-5]\d$/,COM=['b','c','s','n'],NCOM={b:'Desayuno',c:'Comida',s:'Colación',n:'Cena'};
+const base=()=>({v:1,ini:'',tam:'n',sin:0,per:1,desp:'06:30',hrs:7.5,com:{},cmp:{},hab:{},reg:{}});
+const hoyF=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const num=f=>{const [a,m,d]=f.split('-').map(Number);return Math.round(Date.UTC(a,m-1,d)/864e5)};
+/* Solo se aceptan datos con la forma esperada, vengan de donde vengan */
+function limpia(o){const s=base();if(!o||typeof o!=='object')return s;
+ if(/^\d{4}-\d\d-\d\d$/.test(o.ini))s.ini=o.ini;if(o.tam==='g')s.tam='g';s.sin=o.sin?1:0;
+ if([1,2,3,4,5,6].includes(o.per))s.per=o.per;if(HORA.test(o.desp))s.desp=o.desp;if([7,7.5,8,8.5,9].includes(o.hrs))s.hrs=o.hrs;
+ const E=x=>x&&typeof x==='object'?x:{};
+ for(let d=1;d<=21;d++){const c=E(E(o.com)[d]),h=E(E(o.hab)[d]),r=E(E(o.reg)[d]);
+  COM.forEach(k=>{if(c[k])(s.com[d]=s.com[d]||{})[k]=1});HB.forEach(([k])=>{if(h[k])(s.hab[d]=s.hab[d]||{})[k]=1});
+  if(HORA.test(r.a)&&HORA.test(r.d)&&[1,2,3,4,5].includes(r.q))s.reg[d]={a:r.a,d:r.d,q:r.q}}
+ for(let w=1;w<=3;w++)for(const i in I)if(E(E(o.cmp)[w])[i])(s.cmp[w]=s.cmp[w]||{})[i]=1;
+ return s}
+let S=base(),guarda=true;
+try{S=limpia(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));guarda=true}catch(e){guarda=false}};
+const cod=()=>btoa(JSON.stringify({m:MODO,...S})),lee=c=>{const o=JSON.parse(atob(c.trim()));if(!o||o.v!==1||o.m!==MODO||!o.ini)throw 0;return limpia(o)};
+/* Al abrir en pantalla completa el avance viaja en el enlace */
+if(location.hash.startsWith('#c=')){try{const n=lee(decodeURIComponent(location.hash.slice(3)));if(!S.ini){S=n;save()}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+let tab='hoy',dia=1,sem=1,tm=null;
+const actual=()=>S.ini?Math.max(1,Math.min(21,num(hoyF())-num(S.ini)+1)):1;
+const platoDe=(d,k)=>k==='b'?'b'+MB[d-1]:k==='c'?'c'+MC[d-1]:k==='n'?'n'+MN[d-1]:'s'+MS[(d-1)%7];
+const parte=t=>t.split(',').map(x=>{const [i,q]=x.split(' ');return [i,+q]});
+function plato(id){const p=D[id],alt=S.sin&&p[4];let ing=parte(p[2]),pasos=p[3];
+ if(alt){const m={};ing.filter(x=>x[0]!==alt[0]).concat(parte(alt[1])).forEach(([i,q])=>m[i]=(m[i]||0)+q);ing=Object.entries(m);pasos=pasos.map(t=>t.includes('{P}')?SP[id]:t)}
+ else pasos=pasos.map(t=>t.replace('{P}',p[4]?{pollo:'pollo',res:'bistec',molida:'carne molida',cerdo:'cerdo',pescado:'pescado',atun:'atún'}[p[4][0]]:''));
+ return {n:alt?alt[2]:p[0],m:p[1],ing:ing.map(([i,q])=>[i,cant(i,q)]),pasos}}
+const cant=(i,q)=>{if(S.tam==='g'&&'PC'.includes(I[i][3]||'-'))q*=1.5;return i==='huevo'?Math.ceil(q):q};
+function frac(q){const e=Math.floor(q+.04),r=q-e;const f=[[0,''],[.125,'⅛'],[.25,'¼'],[.333,'⅓'],[.5,'½'],[.667,'⅔'],[.75,'¾'],[1,'+']].reduce((a,b)=>Math.abs(b[0]-r)<Math.abs(a[0]-r)?b:a)[1];
+ if(f==='+')return String(e+1);return e?(e+(f?' '+f:'')):(f||'⅛')}
+const UN={taza:['taza','tazas'],cda:['cucharada','cucharadas'],reb:['rebanada','rebanadas'],lata:['lata','latas'],diente:['diente','dientes'],pza:['pieza','piezas']};
+function medida(i,q,compra){const u=I[i][2];if(u==='g')return compra&&q>=1000?(Math.ceil(q/100)/10).toString().replace('.',',')+' kg':Math.ceil(q/10)*10+' g';
+ if(compra&&u!=='taza')q=Math.ceil(q-.01);if(compra&&u==='taza')q=Math.ceil(q*2-.01)/2;return frac(q)+' '+UN[u][q>1.04?1:0]}
+function lista(w){const t={};for(let d=w*7-6;d<=w*7;d++)COM.forEach(k=>plato(platoDe(d,k)).ing.forEach(([i,q])=>t[i]=(t[i]||0)+q*S.per));return t}
+const min=h=>+h.slice(0,2)*60+ +h.slice(3),hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const hor=()=>{const c=min(S.desp)-S.hrs*60-15;return {dormir:hm(c),luz:hm(c-60),aviso:hm(c-45),cena:hm(c-180),caf:hm(c-480)}};
+const dur=r=>((min(r.d)-min(r.a)+1440)%1440)/60,hrs=x=>{const m=Math.round(x*60);return Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const aviso='<p class="cita">Información general para adultos sanos; no es un plan médico. Consulta a un profesional antes de empezar si tienes una enfermedad, tomas medicamentos, estás en embarazo o lactancia, o tienes o tuviste un trastorno '+(NUT?'alimentario':'del sueño')+'.</p>';
+const tira=(n,f)=>'<div class="dias">'+Array.from({length:21},(_,i)=>i+1).map(d=>'<button class="dia '+f(d)+(d===n?' now':'')+'" data-d="'+d+'" aria-label="Día '+d+'">'+d+'<small>'+(d===actual()?'hoy':'')+'</small></button>').join('')+'</div>';
+const listos=d=>COM.filter(k=>k!=='s'&&(S.com[d]||{})[k]).length,habs=d=>Object.keys(S.hab[d]||{}).length;
+const cab=(t,s)=>'<div class="top"><div><div class="ey">'+s+'</div><h1 class="tt">'+t+'</h1></div><div class="cajas"><div class="caja"><b>'+actual()+'<i>/21</i></b><small>Día</small></div></div></div>';
+const fila=(d,k)=>{const p=plato(platoDe(d,k)),ok=(S.com[d]||{})[k];return '<li><div class="fila"><button class="ck'+(ok?' on':'')+'" data-ok="'+k+'" aria-pressed="'+!!ok+'" aria-label="Marcar '+NCOM[k]+'">'+(ok?'✓':'')+'</button><button class="pl" data-ver="'+k+'"><span class="dat">'+NCOM[k]+(k==='s'?' · opcional':'')+'</span><b>'+p.n+'</b></button><span class="r">'+p.m+' min</span></div></li>'};
+const V={
+hoy(){const d=dia=actual(),h=hor(),n=NO[d-1],falta=d>1&&!S.reg[d-1];
+ return cab('Hoy',NOM+' · 21 días')+(num(hoyF())-num(S.ini)>20?'<div class="av">Terminaste los 21 días. Puedes seguir usando '+(NUT?'los platos y las listas':'la rutina y tu registro')+', o empezar otra vez desde Más.</div>':'')+
+ (NUT?'<p class="sec">Tus comidas</p><ul class="lista">'+COM.map(k=>fila(d,k)).join('')+'</ul><p class="cita">'+TIPS[d-1]+'</p><button class="btn" data-t="cmp">Ver mi lista de compras</button>':
+ (falta?'<button class="op" data-reg="'+(d-1)+'"><b>¿Cómo dormiste anoche?</b><span class="dat">Anótalo en 10 segundos</span></button>':'')+
+ '<p class="sec">Tu noche</p><div class="card hoy"><span class="tag">Noche '+d+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p><div class="tres"><div class="caja"><b>'+h.caf+'</b><small>Cafeína: fin</small></div><div class="caja"><b>'+h.aviso+'</b><small>Rutina</small></div><div class="caja"><b>'+h.dormir+'</b><small>A la cama</small></div></div><button class="btn" data-t="sue">Ver mi rutina</button></div><button class="btn alt" data-resp>Respiración guiada</button>')},
+com(){return cab('Comidas','21 días')+'<p class="sec">Elige el día</p>'+tira(dia,d=>listos(d)===3?'ok':'')+'<p class="sec">Día '+dia+'</p><ul class="lista">'+COM.map(k=>fila(dia,k)).join('')+'</ul>'+(dia!==actual()?'<button class="btn alt" data-mover>Hacer que hoy sea el día '+dia+'</button>':'')+
+ '<p class="sec">Porciones con tu mano</p><div class="card"><table><tr><td>Verduras</td><td>La mitad del plato</td></tr><tr><td>Proteína</td><td>1 palma</td></tr><tr><td>Grano, tortilla o papa</td><td>1 puño</td></tr><tr><td>Grasas</td><td>1 punta de pulgar</td></tr></table><p class="nota">Es una guía, no una regla. Si quedas con hambre, sirve más; aquí no se cuentan calorías ni se saltan comidas.</p></div>'},
+cmp(){const t=lista(sem),mk=S.cmp[sem]||{},ks=Object.keys(t),sec=['Verduras','Frutas','Carnes y pescado','Refrigerador','Despensa'];
+ return cab('Compras','Lista semanal')+'<div class="filt" style="margin-top:14px">'+[1,2,3].map(w=>'<button class="'+(w===sem?'on':'')+'" data-sem="'+w+'">Semana '+w+'</button>').join('')+'</div><div class="fl dat"><span>Para '+S.per+(S.per>1?' personas':' persona')+(S.sin?' · sin carne':'')+'</span><span>'+ks.filter(i=>mk[i]).length+' de '+ks.length+'</span></div><div class="prog"><i style="width:'+100*ks.filter(i=>mk[i]).length/ks.length+'%"></i></div>'+
+ sec.map(s=>{const l=ks.filter(i=>I[i][1]===s).sort((a,b)=>I[a][0].localeCompare(I[b][0]));return l.length?'<p class="sec">'+s+'</p><ul class="lista">'+l.map(i=>'<li><button class="fila cp'+(mk[i]?' ya':'')+'" data-cp="'+i+'" aria-pressed="'+!!mk[i]+'"><span class="ck'+(mk[i]?' on':'')+'">'+(mk[i]?'✓':'')+'</span><b>'+I[i][0]+'</b><span class="r">'+medida(i,t[i],1)+'</span></button></li>').join('')+'</ul>':''}).join('')+
+ '<p class="nota">Ten también sal, pimienta y las hierbas que te gusten. Una taza de frijol o garbanzo crudo rinde cerca de 2 ½ tazas cocidas. Congela la carne o el pescado que no uses en 2 días.</p><button class="btn" data-copia>Copiar la lista</button>'},
+sue(){const h=hor(),n=NO[dia-1],m=S.hab[dia]||{},r=S.reg[dia],rs=Object.values(S.reg),pr=rs.length?rs.reduce((a,x)=>a+dur(x),0)/rs.length:0;
+ return cab('Sueño','21 noches')+'<p class="sec">Tu horario</p><div class="card"><table><tr><td>Última cafeína</td><td class="mono">'+h.caf+'</td></tr><tr><td>Terminar de cenar</td><td class="mono">'+h.cena+'</td></tr><tr><td>Bajar las luces</td><td class="mono">'+h.luz+'</td></tr><tr><td>Empezar la rutina</td><td class="mono">'+h.aviso+'</td></tr><tr><td>A la cama</td><td class="mono">'+h.dormir+'</td></tr><tr><td>Despertar</td><td class="mono">'+S.desp+'</td></tr></table><button class="btn alt" data-hor>Cambiar mi horario</button></div>'+
+ '<p class="sec">Elige la noche</p>'+tira(dia,d=>S.reg[d]?'ok':'')+'<div class="card hoy" style="margin-top:16px"><span class="tag">Noche '+dia+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p></div>'+
+ '<button class="btn" data-resp>Respiración guiada</button><p class="sec">Lista de la noche · '+habs(dia)+' de '+HB.length+'</p><ul class="lista">'+HB.map(([k,t])=>'<li><button class="fila" data-hb="'+k+'" aria-pressed="'+!!m[k]+'"><span class="ck'+(m[k]?' on':'')+'">'+(m[k]?'✓':'')+'</span><b>'+t+'</b></button></li>').join('')+'</ul>'+
+ '<p class="sec">Registro</p><button class="op" data-reg="'+dia+'"><b>'+(r?'Dormiste '+hrs(dur(r)):'Anotar cómo dormí')+'</b><span class="dat">'+(r?'De '+r.a+' a '+r.d+' · descanso '+r.q+' de 5':'Noche '+dia+', al despertar')+'</span></button>'+
+ '<div class="card"><div class="fl dat"><span>Horas por noche</span><span>'+(pr?'Promedio '+hrs(pr):'Sin datos')+'</span></div><div class="graf" role="img" aria-label="Horas dormidas por noche">'+Array.from({length:21},(_,i)=>{const x=S.reg[i+1],v=x?Math.min(10,dur(x)):0;return '<i class="'+(v>=7?'b':'')+'" style="height:'+v*10+'%"></i>'}).join('')+'<u></u></div><p class="nota">La línea marca 7 horas, el mínimo recomendado para la mayoría de los adultos.</p></div>'+
+ '<p class="cita">Si roncas fuerte, te falta el aire al dormir, o llevas semanas durmiendo mal, consulta a un profesional. Esta rutina no reemplaza un tratamiento.</p>'},
+mas(){return cab('Ajustes','Tu plan')+(guarda?'':'<div class="av">Este navegador no está guardando tu avance. Ábrelo en pantalla completa o guarda tu código.</div>')+(NUT?opciones():horForm())+
+ '<p class="sec">Tu avance</p>'+(window.self!==window.top?'<a class="btn" target="_blank" rel="noopener" href="'+location.pathname+'#c='+encodeURIComponent(cod())+'">Abrir en pantalla completa</a>':'')+'<button class="btn alt" data-cod>Pasar mi avance a otro celular</button><button class="btn alt" data-cero>Empezar de nuevo</button><p class="sec">Importante</p>'+aviso+(NUT?'<p class="nota">Los platos sin carne pueden llevar huevo y lácteos. Si tienes alergias, cambia ese ingrediente.</p>':'')}
+};
+const opciones=()=>'<p class="sec">Tamaño de porción</p><div class="filt"><button data-set="tam:n" class="'+(S.tam==='n'?'on':'')+'">Normal</button><button data-set="tam:g" class="'+(S.tam==='g'?'on':'')+'">Grande</button></div><p class="sec">Carnes</p><div class="filt"><button data-set="sin:0" class="'+(!S.sin?'on':'')+'">Como de todo</button><button data-set="sin:1" class="'+(S.sin?'on':'')+'">Sin carne ni pescado</button></div><p class="sec">Personas en la lista de compras</p><div class="filt">'+[1,2,3,4,5,6].map(n=>'<button data-set="per:'+n+'" class="'+(S.per===n?'on':'')+'">'+n+'</button>').join('')+'</div>';
+const horForm=()=>'<label for="hd">¿A qué hora te despiertas?</label><input class="in" type="time" id="hd" value="'+S.desp+'"><p class="sec">Horas de sueño</p><div class="filt">'+[7,7.5,8,8.5,9].map(n=>'<button data-set="hrs:'+n+'" class="'+(S.hrs===n?'on':'')+'">'+String(n).replace('.5',' ½')+'</button>').join('')+'</div>';
+function pinta(sube){nav.hidden=!S.ini;
+ if(!S.ini){app.innerHTML='<div class="alta ini"><h1>'+NOM+'</h1><p class="sub">21 días</p><p>'+(NUT?'Comidas sencillas, porciones con tu mano y la lista de compras de cada semana.':'Un horario a tu medida, una rutina para cada noche y tu registro de sueño.')+'</p>'+(NUT?opciones():horForm())+aviso+'<div class="fin"><button class="btn" data-ini>Entendido, empezar</button></div></div>';return}
+ app.innerHTML=V[tab]();nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.setAttribute('aria-current',b.dataset.t===tab?'page':'false')});if(sube)scrollTo(0,0)}
+function hoja(h){cierra();const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-x aria-label="Cerrar">×</button>'+h+'</div>';document.body.append(o);o.querySelector('.x').focus()}
+function cierra(){clearInterval(tm);tm=null;const o=$('.ov');if(o)o.remove()}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
+async function copia(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let b=false;try{b=document.execCommand('copy')}catch(_){}a.remove();toast(b?ok:'No se pudo copiar')}}
+function regHoja(d){const h=hor(),r=S.reg[d]||{a:h.dormir,d:S.desp,q:0};hoja('<div class="ey">Noche '+d+'</div><h2>¿Cómo dormiste?</h2><label for="ra">Me dormí a las</label><input class="in" type="time" id="ra" value="'+r.a+'"><label for="rd">Desperté a las</label><input class="in" type="time" id="rd" value="'+r.d+'"><p class="sec">Descanso, de 1 (malo) a 5 (muy bueno)</p><div class="filt" id="rq">'+[1,2,3,4,5].map(n=>'<button data-q="'+n+'" class="'+(r.q===n?'on':'')+'">'+n+'</button>').join('')+'</div><button class="btn" data-greg="'+d+'">Guardar</button>')}
+function resp(){hoja('<div class="ey">Respiración</div><h2>Inhala 4, exhala 6</h2><p class="q">Por la nariz si puedes, sin aguantar el aire ni forzar. Si te mareas, para y respira normal.</p><div class="globo"><div id="gl"></div><span id="gt" aria-live="polite">Listo</span></div><div class="reloj" id="gr">3:00</div><div class="filt" id="gm">'+[2,3,5].map(n=>'<button data-gm="'+n+'" class="'+(n===3?'on':'')+'">'+n+' min</button>').join('')+'</div><button class="btn" data-go>Empezar</button>')}
+function corre(b){if(tm){clearInterval(tm);tm=null;b.textContent='Empezar';$('#gt').textContent='Listo';$('#gl').style.transform='';return}
+ const T=+$('#gm .on').dataset.gm*60,t0=Date.now();b.textContent='Detener';let f='';
+ const paso=()=>{const s=(Date.now()-t0)/1000,q=Math.max(0,Math.ceil(T-s));$('#gr').textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');
+  if(s>=T){clearInterval(tm);tm=null;b.textContent='Empezar';$('#gt').textContent='Bien hecho';$('#gl').style.transform='';const d=actual();(S.hab[d]=S.hab[d]||{}).resp=1;save();pinta();return}
+  const c=s%10,n=c<4?'Inhala':'Exhala';$('#gl').style.transform='scale('+(c<4?.5+c/8:1-(c-4)/12).toFixed(3)+')';if(n!==f){f=n;$('#gt').textContent=n}};paso();tm=setInterval(paso,50)}
+const alt=(o,d,k)=>{o[d]=o[d]||{};if(o[d][k])delete o[d][k];else o[d][k]=1;save();pinta()};
+document.addEventListener('change',e=>{if(e.target.id==='hd'&&HORA.test(e.target.value)){S.desp=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+document.addEventListener('click',e=>{if(e.target.classList.contains('ov')){cierra();pinta();return}
+ const b=e.target.closest('button');if(!b)return;const x=b.dataset,h='x' in x;
+ if(h){cierra();pinta()}
+ else if(x.t){tab=x.t;dia=actual();sem=Math.ceil(dia/7);pinta(1)}
+ else if(x.d){dia=+x.d;pinta()}
+ else if(x.sem){sem=+x.sem;pinta()}
+ else if(x.ok)alt(S.com,dia,x.ok)
+ else if(x.hb)alt(S.hab,dia,x.hb)
+ else if(x.cp)alt(S.cmp,sem,x.cp)
+ else if(x.ver){const p=plato(platoDe(dia,x.ver));hoja('<div class="ey">'+NCOM[x.ver]+' · '+p.m+' min</div><h2>'+p.n+'</h2><p class="sec">Para 1 persona</p><table>'+p.ing.map(([i,q])=>'<tr><td>'+I[i][0]+'</td><td class="mono">'+medida(i,q)+'</td></tr>').join('')+'</table><p class="sec">Preparación</p><ol class="pasos">'+p.pasos.map(t=>'<li>'+t+'</li>').join('')+'</ol>')}
+ else if(x.set){const [k,v]=x.set.split(':');if(k==='tam')S.tam=v;else S[k]=+v;save();const o=$('.ov');if(o){b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b))}else{const y=scrollY;pinta();scrollTo(0,y)}}
+ else if('ini' in x){S.ini=hoyF();save();tab='hoy';pinta(1)}
+ else if('mover' in x){const f=new Date();f.setDate(f.getDate()-dia+1);S.ini=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');save();pinta();toast('Hoy es el día '+dia)}
+ else if('copia' in x){const t=lista(sem);copia('Lista de compras · Semana '+sem+'\n'+Object.keys(t).map(i=>'- '+I[i][0]+': '+medida(i,t[i],1)).join('\n'),'Lista copiada')}
+ else if('hor' in x)hoja('<h2>Tu horario</h2>'+horForm()+'<button class="btn" data-x style="margin-top:14px">Listo</button>')
+ else if(x.reg)regHoja(+x.reg)
+ else if(x.q){b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b))}
+ else if(x.greg){const a=$('#ra').value,d=$('#rd').value,q=$('#rq .on');if(!HORA.test(a)||!HORA.test(d))return toast('Revisa las horas');if(!q)return toast('Elige del 1 al 5');if(!dur({a,d}))return toast('Las dos horas son iguales');S.reg[x.greg]={a,d,q:+q.dataset.q};save();cierra();pinta();toast('Guardado')}
+ else if('resp' in x)resp()
+ else if(x.gm){if(tm)return;b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b));$('#gr').textContent=x.gm+':00'}
+ else if('go' in x)corre(b)
+ else if('cod' in x)hoja('<h2>Tu código</h2><p>Cópialo y pégalo en el otro celular, en esta misma pantalla.</p><div class="cod">'+cod()+'</div><button class="btn" data-cc>Copiar código</button><label for="ci">Tengo un código</label><textarea class="in" id="ci" rows="3"></textarea><button class="btn alt" data-ci style="margin-top:10px">Usar este código</button>')
+ else if('cc' in x)copia(cod(),'Código copiado')
+ else if('ci' in x){try{S=lee($('#ci').value);save();cierra();tab='hoy';pinta(1);toast('Avance recuperado')}catch(_){toast('Ese código no es válido')}}
+ else if('cero' in x)hoja('<h2>¿Empezar de nuevo?</h2><p>Se borran tus marcas'+(NUT?'':' y tu registro de sueño')+' en este celular.</p><button class="btn" data-si>Sí, borrar y empezar</button><button class="btn alt" data-x>Cancelar</button>')
+ else if('si' in x){S=base();save();cierra();pinta(1)}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('.ov')&&S.ini)pinta()});
+sem=Math.ceil(actual()/7);dia=actual();pinta(1);
+</script>
+</body>
+</html>
