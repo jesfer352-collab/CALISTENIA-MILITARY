@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calistenia">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b110b;--panel:#121b12;--panel2:#182318;--line:#2a3829;--txt:#eef1e4;--mut:#a3b096;--faint:#8a977e;--oliva:#8fa656;--oliva2:#b7cf7c;--crema:#e9ecdc;--rojo:#e08a6a;--ambar:#dbb24c;
 --piel:#dcb78f;--lejos:#8d7355;--short:#4b5d44;--short2:#35432f;--bota:#a58b5a;--bota2:#6d5c3c;--polo:#7d9150;--piso:#3a4636;--caja:#8a6b3e}
@@ -568,6 +568,7 @@ function top_(){const u=S.peso[S.peso.length-1];return`<div class="top"><button 
 function portada(){const n=nHechos(),p=Math.round(n/21*100);return`<div class="portada"><p class="ey">Operación 21 días</p><h1>CALISTENIA<br>MILITAR</h1><p class="sub">Sistema de entrenamiento táctico</p><div class="fl dat"><span>Progreso</span><span>${p}%</span></div><div class="prog" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="21" aria-label="Días completados"><i style="width:${p}%"></i></div><div class="fl dat" style="margin-bottom:0"><span>Día 01</span><span>Día 21</span></div></div>`}
 function linea(){const n=sig();return'<h2 class="sec">Línea de tiempo de misión</h2><div class="linea">'+PLAN.map(d=>{const ok=S.hechos[d.d],no=!ok&&d.d!==n;return`<button class="card ${ok?'ok':no?'lock':'now'}" data-a="dia" data-v="${d.d}" aria-label="Día ${d.d}, ${d.t}${ok?', completado':no?', bloqueado':', misión activa'}">${ok?'<svg class="ic" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>':no?'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>':''}<b>Día ${d2(d.d)}</b><span class="dat tp">${d.k}</span><span class="dat">${minutos(d.d)} min // ${d.t}</span></button>`}).join('')+'</div>'}
 function vHoy(){const d=sig(),fin=`<h2 class="sec">Evolución de medidas</h2><div class="card">${S.peso.length>1?graf():`<p class="mut" style="text-align:center;padding:10px 0 16px">${S.peso.length?'Último registro: '+S.peso[0].kg+' kg. Con otro más verás tu evolución.':'No hay medidas registradas.'}</p>`}<button class="btn ol" data-a="tab" data-v="avance">Registrar medidas</button></div>
+ <h2 class="sec">Bono: tu plan para la pared</h2><div class="card"><h3 style="font-size:21px">Tus 21 días para imprimir</h3><p class="mut" style="margin:6px 0 12px">Crea tu PDF táctico con tu nombre, tu meta y la foto de cada ejercicio. Imprímelo y marca cada misión cumplida.</p><button class="btn alt" data-a="bono">Crear mi PDF</button></div>
  <h2 class="sec">Instructora de campo</h2><div class="card"><b style="color:var(--oliva2)">Maya</b><p style="margin:4px 0 2px">${MAYA[(Math.min(d,21)-1)%MAYA.length]}</p><button class="lnk" data-a="maya">Preguntas frecuentes</button></div>
  ${CONFIG.packUrl?`<h2 class="sec">Sistemas adicionales</h2><div class="card"><h3 style="font-size:21px">Nutrición y Sueño</h3><p class="mut" style="margin:6px 0 12px">${CONFIG.packTexto}</p><a class="btn alt" target="_blank" rel="noopener" href="${CONFIG.packUrl}">Ver el pack</a></div>`:''}`+linea();
  if(d>21)return top_()+portada()+avisos()+`<div class="card hoy"><span class="tag">Operación completada</span><h2>Misión cumplida, ${esc(S.nombre)}</h2><p class="q">Completaste los 21 días. Mira en Avance cuánto mejoraste y, si quieres, repite el plan en un nivel más alto.</p><button class="btn" data-a="tab" data-v="avance">Ver mis resultados</button><button class="btn alt" data-a="otra" style="margin-top:10px">Empezar otra ronda</button></div>`+fin;
@@ -609,6 +610,74 @@ function finMision(){const d=run.d,p=PLAN[d-1],nuevo=!S.hechos[d];clearInterval(
 /* ===== HOJAS ===== */
 const FAQ=[['¿Y si no puedo hacer una flexión?','Empieza con las manos en la pared, luego en una silla y después con rodillas. Cada ejercicio trae su versión más fácil.'],['¿Puedo hacer dos días en uno?','Mejor no. El cuerpo mejora al descansar. Si te sobra energía, sal a caminar.'],['Me perdí un día, ¿qué hago?','Nada grave: retoma donde quedaste. El plan te espera.'],['¿Qué hago si me duelen los músculos?','Un dolor leve al día siguiente es normal. Si es agudo, está en una articulación o no se va, para y consulta a un profesional.'],['¿A qué hora entreno?','A la que puedas cumplir siempre. Evita lo muy intenso justo antes de dormir.'],['¿Necesito equipo?','Solo una silla firme para algunos días, apoyada en la pared, y un banco o escalón firme.'],['¿Qué hago después del día 21?','Repite el plan en un nivel más alto o con otro perfil.']];
 function maya(){sheet(`<h2>Pregúntale a Maya</h2><p class="mut" style="margin:4px 0 6px">Las dudas más comunes de los reclutas.</p>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p style="padding-bottom:10px">${a}</p></details>`).join('')}${CONFIG.soporte?`<a class="btn alt" style="margin-top:14px" target="_blank" rel="noopener" href="${CONFIG.soporte}">Escribir a soporte</a>`:''}`)}
+/* ===== BONO: plan de 21 días en PDF para la pared (3 hojas, una por semana, tamaño carta) ===== */
+const KMETA=KEY+'_meta',METAS=['Terminar los 21 días','Hacer más flexiones que el día 1','Crear el hábito de entrenar'];
+const leeMeta=()=>{try{return localStorage.getItem(KMETA)||''}catch(e){return''}};
+function bono(){sheet(`<h2>Tu plan para la pared</h2><p class="mut" style="margin:4px 0 10px">Tus 21 misiones con la foto de cada ejercicio, tu nombre y tu meta. Son 3 hojas, una por semana: imprímelas, pégalas y marca cada día.</p><label for="bn">Tu nombre</label><input id="bn" class="in" maxlength="24" value="${esc(S.nombre)}"><label for="bm">¿Qué resultado esperas al terminar?</label><input id="bm" class="in" maxlength="70" placeholder="Escribe tu meta" value="${esc(leeMeta())}"><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px">${METAS.map(m=>`<button class="chip" style="min-height:44px;white-space:normal" data-a="bmeta" data-v="${m}">${m}</button>`).join('')}</div><button class="btn" data-a="bpdf">Crear mi PDF</button><div id="bres" aria-live="polite"></div>`)}
+function lineas(c,t,w,max){const L=[''];for(let p of t.split(/\s+/)){while(c.measureText(p).width>w){let n=p.length;while(n>1&&c.measureText(p.slice(0,n)).width>w)n--;if(L[L.length-1])L.push('');L[L.length-1]=p.slice(0,n);L.push('');p=p.slice(n)}const u=L[L.length-1],j=u?u+' '+p:p;if(c.measureText(j).width<=w)L[L.length-1]=j;else L.push(p)}return L.filter(Boolean).slice(0,max)}
+const foto=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+async function hoja(nom,meta,sem,F){
+ const W=1700,H=2200,M=50,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const B='"Black Ops One",Oswald,Impact,sans-serif',O='Oswald,"Arial Narrow",Impact,sans-serif',K='"Share Tech Mono",Consolas,monospace',N='#12170e',V='#46562a',C='#e4e1cb',L='#b7cf7c';
+ const T=(t,x,y,f,col,al)=>{c.font=f;c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,x,y)};
+ const cabe=(t,p,f,w,min,fam)=>{do{c.font=p+' '+f+'px '+fam}while(c.measureText(t).width>w&&--f>min);return p+' '+f+'px '+fam};
+ let sd=7+sem*31;const az=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const camo=(x,y,w,h,n)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='#2b3520';c.fillRect(x,y,w,h);for(let k=0;k<n;k++){c.fillStyle=['#1a2114','#46562a','#5d6638','#11150d'][k%4];const cx=x+az()*w,cy=y+az()*h,r=40+az()*70;c.beginPath();for(let a=0;a<9;a++){const q=a/9*6.283,z=r*(.55+az()*.7);c[a?'lineTo':'moveTo'](cx+Math.cos(q)*z*1.5,cy+Math.sin(q)*z)}c.closePath();c.lineJoin='round';c.lineWidth=26;c.strokeStyle=c.fillStyle;c.stroke();c.fill()}c.restore()};
+ /* papel de campaña con cuadrícula de mapa */
+ c.fillStyle=C;c.fillRect(0,0,W,H);c.strokeStyle='#cfcbb0';c.lineWidth=1.5;for(let x=0;x<W;x+=50){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=50){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ /* cabecera */
+ camo(0,0,W,330,70);c.fillStyle='rgba(10,14,8,.80)';c.fillRect(0,0,W,330);
+ if(F.portada){const im=F.portada,w=620,h=330;c.drawImage(im,0,90,im.width,h*im.width/w,W-w,0,w,h);const g=c.createLinearGradient(W-w,0,W-w+300,0);g.addColorStop(0,'rgba(12,16,10,1)');g.addColorStop(1,'rgba(12,16,10,0)');c.fillStyle=g;c.fillRect(W-w,0,w,h)}
+ T('CALISTENIA MILITARY // OPERACIÓN 21 DÍAS',M,62,'400 27px '+K,L);
+ T('RECLUTA',M,104,'400 24px '+K,'#a3b096');T(nom.toUpperCase(),M,196,cabe(nom.toUpperCase(),'400',96,1040,34,B),'#f1f2e4');
+ T('PERFIL: '+PERFILES[S.perfil].n.toUpperCase()+'  |  NIVEL: '+S.nivel.toUpperCase(),M,250,'400 30px '+K,'#dbe3c8');
+ T('INICIO: ____ /____ /______',M,298,'400 26px '+K,'#a3b096');
+ c.fillStyle=L;c.fillRect(W-330,246,280,62);T('SEMANA '+(sem+1)+' DE 3',W-190,290,'400 32px '+B,N,'center');
+ /* meta */
+ c.fillStyle=N;c.fillRect(0,330,W,112);c.fillStyle='#c4572f';c.fillRect(0,330,14,112);
+ let f=48,l;do{c.font='600 '+f+'px '+O;l=lineas(c,meta,W-2*M,9);f-=2}while(l.length>(f>34?1:2)&&f>18);f+=2;
+ T('OBJETIVO',M,l.length>1?354:368,'400 '+(l.length>1?20:24)+'px '+K,'#e08a6a');l.slice(0,2).forEach((t,i)=>T(t,M,(l.length>1?392:418)+i*(f+3),'600 '+f+'px '+O,'#f1f2e4'));
+ /* misiones */
+ const y0=458,ch=225,gy=6,lw=170;
+ PLAN.slice(sem*7,sem*7+7).forEach((d,i)=>{const y=y0+i*(ch+gy),x=M,w=W-2*M;
+  c.fillStyle='#f3f1e2';c.fillRect(x,y,w,ch);camo(x,y,lw,ch,14);c.fillStyle='rgba(12,16,10,.55)';c.fillRect(x,y,lw,ch);
+  T('DÍA',x+lw/2,y+38,'400 26px '+K,L,'center');T(d2(d.d),x+lw/2,y+118,'400 84px '+B,'#f1f2e4','center');
+  c.fillStyle='#f3f1e2';c.fillRect(x+lw/2-30,y+140,60,60);c.strokeStyle=L;c.lineWidth=5;c.strokeRect(x+lw/2-30,y+140,60,60);
+  c.fillStyle=d.rest?'#6f6a4c':V;c.fillRect(x+lw,y,w-lw,42);T(d.t.toUpperCase(),x+lw+16,y+32,'600 28px '+O,'#f3f1e2');T(d.k.toUpperCase()+' // '+minutos(d.d)+' MIN',x+w-16,y+30,'400 24px '+K,'#e4e9cf','right');
+  const E=mision(d.d,S),n=Math.max(5,E.length),g=8,sw=(w-lw-g*(n+1))/n;
+  E.forEach((m,j)=>{const sx=x+lw+g+j*(sw+g),sy=y+49,ih=118;c.fillStyle='#14180f';c.fillRect(sx,sy,sw,ih);const im=F[m.id];if(im){const iw=ih*im.width/im.height;c.save();c.beginPath();c.rect(sx,sy,sw,ih);c.clip();c.drawImage(im,sx+(sw-iw)/2,sy,iw,ih);if(iw<sw)[[sx+(sw-iw)/2,1],[sx+(sw+iw)/2,-1]].forEach(([p,s])=>{const g=c.createLinearGradient(p,0,p+s*26,0);g.addColorStop(0,'rgba(20,24,15,1)');g.addColorStop(1,'rgba(20,24,15,0)');c.fillStyle=g;c.fillRect(s>0?p:p-26,sy,26,ih)});c.restore()}
+   c.strokeStyle=V;c.lineWidth=3;c.strokeRect(sx,sy,sw,ih);const nn=EX[m.id].n;T(nn,sx+sw/2,sy+ih+24,cabe(nn,'600',23,sw,13,O),N,'center');const q=cant(m).toUpperCase();T(q,sx+sw/2,sy+ih+50,cabe(q,'400',24,sw,13,K),'#8a3517','center')});
+  c.strokeStyle=N;c.lineWidth=3;c.strokeRect(x,y,w,ch)});
+ /* pie */
+ const y=y0+7*(ch+gy)+26;
+ if(sem===1)T('NOTAS: ________________________________________________',M,y+14,'400 25px '+K,N);
+ else{T('PRUEBA DÍA '+(sem?21:1),M,y+14,'400 26px '+B,V);T('SENTADILLAS 1 MIN: ____   FLEXIONES: ____   PLANCHA: ____ s',M+240,y+13,'400 23px '+K,N)}
+ c.strokeStyle=N;c.lineWidth=2;c.beginPath();c.moveTo(1290,y+16);c.lineTo(W-M,y+16);c.stroke();T('FIRMA DEL RECLUTA',(1290+W-M)/2,y+42,'400 20px '+K,V,'center');
+ T('Las repeticiones pueden cambiar en la app. Detente si sientes dolor fuerte o mareo.',M,y+52,'400 20px '+K,'#4f543f');
+ /* sello */
+ c.save();c.translate(1130,262);c.rotate(-.1);c.globalAlpha=.92;c.strokeStyle='#d8653a';c.lineWidth=5;c.strokeRect(-150,-33,300,62);T('MISIÓN ASIGNADA',0,12,'400 30px '+B,'#d8653a','center');c.restore();
+ return cv}
+async function hojas(nom,meta){
+ try{await Promise.race([Promise.all(['400 60px "Black Ops One"','600 60px Oswald','400 24px "Share Tech Mono"'].map(f=>document.fonts.load(f,'Áñ1'))),new Promise(r=>setTimeout(r,5000))])}catch(e){}
+ const F={},ids=[...new Set(PLAN.flatMap(d=>mision(d.d,S).map(m=>m.id)))];
+ await Promise.all([foto('portada.jpg').then(i=>F.portada=i),...ids.map(id=>foto(VIDEOS[id].replace('.mp4','_w.jpg')).then(i=>F[id]=i))]);
+ if(ids.some(id=>!F[id]))throw new Error('fotos');
+ const R=[];for(let s=0;s<3;s++)R.push(await hoja(nom,meta,s,F));return R}
+function pdfDe(CV){const te=new TextEncoder(),P=[],of=[];let n=0;const add=x=>{const u=typeof x==='string'?te.encode(x):x;P.push(u);n+=u.length},ob=(i,t)=>{of[i]=n;add(i+' 0 obj\n'+t)};
+ add('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');ob(2,`<</Type/Pages/Kids[${CV.map((_,i)=>3+i*3+' 0 R').join(' ')}]/Count ${CV.length}>>\nendobj\n`);
+ const s='q 612 0 0 792 0 0 cm /I Do Q';
+ CV.forEach((cv,i)=>{const k=3+i*3,b=atob(cv.toDataURL('image/jpeg',.88).split(',')[1]),img=Uint8Array.from(b,x=>x.charCodeAt(0));
+  ob(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>\nendobj\n`);
+  ob(k+1,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`);add(img);add('\nendstream\nendobj\n');
+  ob(k+2,`<</Length ${s.length}>>\nstream\n${s}\nendstream\nendobj\n`)});
+ const x=n,t=of.length;add(`xref\n0 ${t}\n0000000000 65535 f \n`+of.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${t}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new File(P,'Mi-plan-21-dias.pdf',{type:'application/pdf'})}
+let pdfU,pdfF;
+async function hazPdf(b){const nom=$('#bn').value.trim(),meta=$('#bm').value.trim();if(!nom){toast('Escribe tu nombre');$('#bn').focus();return}if(!meta){toast('Escribe tu meta o elige una');$('#bm').focus();return}
+ try{localStorage.setItem(KMETA,meta)}catch(e){}b.disabled=true;b.textContent='Creando…';
+ try{const CV=await hojas(nom,meta);pdfF=pdfDe(CV);if(pdfU)URL.revokeObjectURL(pdfU);pdfU=URL.createObjectURL(pdfF);const r=$('#bres');if(!r)return;let co=false;try{co=!!(navigator.canShare&&navigator.canShare({files:[pdfF]}))}catch(e){}
+  r.innerHTML=`<div style="height:16px"></div><a class="btn" href="${pdfU}" download="Mi-plan-21-dias.pdf">Descargar PDF</a>${co?'<button class="btn alt" data-a="bcomp" style="margin-top:10px">Compartir o imprimir</button>':''}${enMarco?'<p class="mut sm" style="margin:12px 0 8px">¿No se descarga? Abre la app en pantalla completa y créalo ahí.</p><button class="btn alt" data-a="abrir">Abrir en pantalla completa</button>':''}<p class="mut sm" style="margin-top:12px">Al imprimir, elige "Ajustar a la página". Sirve en hoja carta o A4.</p>`+CV.map((cv,i)=>`<img src="${cv.toDataURL('image/jpeg',.7)}" alt="Semana ${i+1} de tu plan" style="display:block;width:100%;margin:16px 0;border:1px solid var(--line)">`).join('');r.scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){toast('No se pudo crear. Revisa tu conexión e inténtalo otra vez')}b.disabled=false;b.textContent='Crear mi PDF otra vez'}
 function ajustes(){sheet(`<h2>Ajustes</h2><label>Perfil</label>${Object.entries(PERFILES).map(([k,p])=>`<button class="op ${S.perfil===k?'on':''}" data-a="perfil" data-v="${k}" aria-pressed="${S.perfil===k}"><b>${p.n}</b><span class="mut">${p.d}</span></button>`).join('')}<label for="nv">Nivel</label><select id="nv" class="in">${NIV.map(([k,t])=>`<option value="${k}" ${S.nivel===k?'selected':''}>${t}</option>`).join('')}</select><button class="btn alt" data-a="borra" style="margin-top:18px;color:var(--rojo)">Borrar todo y empezar de cero</button>`);$('#nv').onchange=e=>{S.nivel=e.target.value;S.ajuste=1;save();toast('Nivel actualizado');pinta()}}
 const copia=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
 /* ===== ACCIONES ===== */
@@ -626,10 +695,11 @@ const AC={cierra,tab:v=>{tab=v;pinta()},filt:v=>{filtro=v;const x=$('.filt').scr
  peso(){const n=+String($('#kg').value).replace(',','.');if(!(n>=30&&n<=300)){toast('Escribe un peso válido en kilos');return}const f=hoyF();S.peso=S.peso.filter(p=>p.f!==f).concat({f,kg:Math.round(n*10)/10});save();pinta();toast('Peso guardado')},
  async copia(){const c=enc(S);if(await copia(c))toast('Código copiado. Guárdalo en tus notas.');else sheet(`<h2>Tu código</h2><p class="mut" style="margin:6px 0">Mantén presionado para copiarlo.</p><div class="cod mono" style="user-select:all;-webkit-user-select:all">${c}</div>`)},
  codigo(){sheet(`<h2>Recuperar mi avance</h2><label for="cd">Pega tu código</label><input id="cd" class="in" autocomplete="off"><button class="btn" data-a="carga" style="margin-top:14px">Recuperar</button>`);$('#cd').focus()},carga(){const o=dec($('#cd').value);if(!o){toast('Ese código no es válido. Cópialo completo.');return}S=o;save();tab='hoy';pinta();toast('Avance recuperado')},
+ bono,bmeta(v){$('#bm').value=v},bpdf(){hazPdf($('[data-a=bpdf]'))},async bcomp(){try{await navigator.share({files:[pdfF],title:'Mi plan de 21 días'})}catch(e){if(e.name!=='AbortError')toast('Usa Descargar PDF')}},
  abrir(){window.open(location.href.split('#')[0]+'#a='+enc(S),'_blank')},
  async comparte(){const a=S.prueba[1],b=S.prueba[21],t='Completé 21 días de Calistenia Military:\n'+Object.keys(TN).filter(k=>a[k]!=null&&b[k]!=null).map(k=>`${TN[k][0]}: de ${a[k]} a ${b[k]}${TN[k][1]}`).join('\n');try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}if(await copia(t))toast('Resultado copiado')},
  perfil(v){S.perfil=v;S.curso=null;save();pinta();toast('Perfil actualizado')},otra(){S.hechos={};S.prueba={};S.curso=null;S.ini=hoyF();save();pinta()},
- borra(){sheet(`<h2>¿Borrar todo tu avance?</h2><p style="margin:10px 0 16px">Se borran tus días, pruebas y peso. No se puede deshacer.</p><button class="btn" data-a="borraSi">Sí, borrar todo</button><button class="btn alt" data-a="cierra" style="margin-top:10px">Cancelar</button>`)},borraSi(){try{localStorage.removeItem(KEY)}catch(e){}S={...BASE,hechos:{},peso:[],prueba:{}};A={p:0};pinta()}};
+ borra(){sheet(`<h2>¿Borrar todo tu avance?</h2><p style="margin:10px 0 16px">Se borran tus días, pruebas y peso. No se puede deshacer.</p><button class="btn" data-a="borraSi">Sí, borrar todo</button><button class="btn alt" data-a="cierra" style="margin-top:10px">Cancelar</button>`)},borraSi(){try{localStorage.removeItem(KEY);localStorage.removeItem(KMETA)}catch(e){}S={...BASE,hechos:{},peso:[],prueba:{}};A={p:0};pinta()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&AC[b.dataset.a])AC[b.dataset.a](b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='nom')AC.nom();if(e.target.id==='cd')AC.carga();if(e.target.id==='res')AC.guardaP();if(e.target.id==='kg')AC.peso()}});
 pinta();
