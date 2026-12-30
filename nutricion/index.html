@@ -152,6 +152,7 @@ a.btn{text-decoration:none}.btn+.btn{margin-top:10px}.card td+td{white-space:nor
 .graf{position:relative;height:120px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--line);margin-top:12px}.graf i{flex:1;background:#7d6a3c;min-width:0}.graf i.b{background:var(--oliva2)}.graf u{position:absolute;left:0;right:0;bottom:70%;border-top:1px dashed var(--crema)}
 .globo{position:relative;height:210px;display:grid;place-items:center;margin-top:12px}.globo div{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#52622f,#22301c);border:2px solid var(--oliva);transform:scale(.5)}.globo span{position:absolute;font:600 22px Oswald,sans-serif}
 .pl.pf{display:flex;align-items:center;gap:12px}.pf img{flex:none;width:72px;height:72px;object-fit:cover;border:1px solid var(--line);background:#0c130c}.pf>span{min-width:0}.foto{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0c130c;margin-bottom:14px}
+.fila b .dat{display:block;font-weight:400;margin-top:2px}.barra{display:block;width:100%;height:32px;margin:0 0 8px;accent-color:#8fa656}
 #gr{font-size:46px}.top+.op{margin-top:16px}.sheet .q{margin-top:8px}
 </style>
 </head>
@@ -289,12 +290,32 @@ const tira=(n,f)=>'<div class="dias">'+Array.from({length:21},(_,i)=>i+1).map(d=
 const listos=d=>COM.filter(k=>k!=='s'&&(S.com[d]||{})[k]).length,habs=d=>Object.keys(S.hab[d]||{}).length;
 const cab=(t,s)=>'<div class="top"><div><div class="ey">'+s+'</div><h1 class="tt">'+t+'</h1></div><div class="cajas"><div class="caja"><b>'+actual()+'<i>/21</i></b><small>Día</small></div></div></div>';
 const fila=(d,k)=>{const p=plato(platoDe(d,k)),ok=(S.com[d]||{})[k];return '<li><div class="fila"><button class="ck'+(ok?' on':'')+'" data-ok="'+k+'" aria-pressed="'+!!ok+'" aria-label="Marcar '+NCOM[k]+'">'+(ok?'✓':'')+'</button><button class="pl pf" data-ver="'+k+'"><img src="'+p.f+'_m.webp" width="72" height="72" alt="" loading="lazy"><span><span class="dat">'+NCOM[k]+(k==='s'?' · opcional':'')+' · '+p.m+' min</span><b>'+p.n+'</b></span></button></div></li>'};
+/* ===== AUDIOS PARA DORMIR: el reproductor vive fuera de la pantalla para que no se corte al cambiar de sección ===== */
+const AU=[['respiracion','Respiración con voz','Inhala 4, exhala 6',217],['cuerpo','Relajación del cuerpo','De los pies a la cabeza',310],['pendientes','Soltar los pendientes','Para cuando la cabeza no para',304]];
+let au=null,aq=-1,aw=0;
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const auHtml=()=>AU.map(([f,n,q,d],i)=>{const on=i===aq,son=on&&au&&!au.paused,t=on&&au?au.currentTime:0;
+ return '<li><button class="fila" data-au="'+i+'" aria-label="'+(son?'Pausar':'Reproducir')+' '+n+'"><span class="ck'+(son?' on':'')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="'+(son?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')+'"/></svg></span><b>'+n+'<span class="dat">'+(on&&aw?'Cargando…':q)+'</span></b><span class="r">'+(on?'<span id="at">'+mmss(t)+'</span> / ':'')+mmss(d)+'</span></button>'+(on?'<input class="barra" id="ab" type="range" min="0" max="'+d+'" step="1" value="'+Math.floor(t)+'" aria-label="Avance del audio">':'')+'</li>'}).join('');
+const auPinta=()=>{const l=$('#al');if(l)l.innerHTML=auHtml()};
+function auPara(){if(au&&!au.paused)au.pause()}
+function auToca(i){
+ if(!au){au=new Audio();au.preload='none';
+  ['play','pause'].forEach(e=>au.addEventListener(e,auPinta));
+  au.addEventListener('waiting',()=>{aw=1;auPinta()});au.addEventListener('playing',()=>{aw=0;auPinta()});
+  au.addEventListener('timeupdate',()=>{const a=$('#at'),b=$('#ab');if(a)a.textContent=mmss(au.currentTime);if(b&&document.activeElement!==b)b.value=au.currentTime});
+  au.addEventListener('ended',()=>{if(aq===0){const d=actual();(S.hab[d]=S.hab[d]||{}).resp=1;save()}aq=-1;if(!$('.ov'))pinta()})}
+ if(i===aq&&!au.paused){au.pause();return}
+ if(i!==aq){aq=i;au.src='audios/'+AU[i][0]+'.mp3'}
+ aw=au.readyState<3?1:0;auPinta();
+ if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:AU[i][1],artist:'Calistenia Military · Sueño'});
+ au.play().catch(e=>{if(e&&e.name==='AbortError')return;aw=0;aq=-1;auPinta();toast('No se pudo abrir el audio. Revisa tu internet.')})}
+const auSec=()=>'<p class="sec">Audios para dormir</p><ul class="lista" id="al">'+auHtml()+'</ul><p class="nota">Baja el volumen y deja el celular boca abajo. No los uses mientras manejas.</p>';
 const V={
 hoy(){const d=dia=actual(),h=hor(),n=NO[d-1],falta=d>1&&!S.reg[d-1];
  return cab('Hoy',NOM+' · 21 días')+(num(hoyF())-num(S.ini)>20?'<div class="av">Terminaste los 21 días. Puedes seguir usando '+(NUT?'los platos y las listas':'la rutina y tu registro')+', o empezar otra vez desde Más.</div>':'')+
  (NUT?'<p class="sec">Tus comidas</p><ul class="lista">'+COM.map(k=>fila(d,k)).join('')+'</ul><p class="cita">'+TIPS[d-1]+'</p><button class="btn" data-t="cmp">Ver mi lista de compras</button>':
  (falta?'<button class="op" data-reg="'+(d-1)+'"><b>¿Cómo dormiste anoche?</b><span class="dat">Anótalo en 10 segundos</span></button>':'')+
- '<p class="sec">Tu noche</p><div class="card hoy"><span class="tag">Noche '+d+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p><div class="tres"><div class="caja"><b>'+h.caf+'</b><small>Cafeína: fin</small></div><div class="caja"><b>'+h.aviso+'</b><small>Rutina</small></div><div class="caja"><b>'+h.dormir+'</b><small>A la cama</small></div></div><button class="btn" data-t="sue">Ver mi rutina</button></div><button class="btn alt" data-resp>Respiración guiada</button>')},
+ '<p class="sec">Tu noche</p><div class="card hoy"><span class="tag">Noche '+d+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p><div class="tres"><div class="caja"><b>'+h.caf+'</b><small>Cafeína: fin</small></div><div class="caja"><b>'+h.aviso+'</b><small>Rutina</small></div><div class="caja"><b>'+h.dormir+'</b><small>A la cama</small></div></div><button class="btn" data-t="sue">Ver mi rutina</button></div><button class="btn alt" data-resp>Respiración guiada</button>'+auSec())},
 com(){return cab('Comidas','21 días')+'<p class="sec">Elige el día</p>'+tira(dia,d=>listos(d)===3?'ok':'')+'<p class="sec">Día '+dia+'</p><ul class="lista">'+COM.map(k=>fila(dia,k)).join('')+'</ul>'+(dia!==actual()?'<button class="btn alt" data-mover>Hacer que hoy sea el día '+dia+'</button>':'')+
  '<p class="sec">Porciones con tu mano</p><div class="card"><table><tr><td>Verduras</td><td>La mitad del plato</td></tr><tr><td>Proteína</td><td>1 palma</td></tr><tr><td>Grano, tortilla o papa</td><td>1 puño</td></tr><tr><td>Grasas</td><td>1 punta de pulgar</td></tr></table><p class="nota">Es una guía, no una regla. Si quedas con hambre, sirve más; aquí no se cuentan calorías ni se saltan comidas.</p></div>'},
 cmp(){const t=lista(sem),mk=S.cmp[sem]||{},ks=Object.keys(t),sec=['Verduras','Frutas','Carnes y pescado','Refrigerador','Despensa'];
@@ -304,7 +325,7 @@ cmp(){const t=lista(sem),mk=S.cmp[sem]||{},ks=Object.keys(t),sec=['Verduras','Fr
 sue(){const h=hor(),n=NO[dia-1],m=S.hab[dia]||{},r=S.reg[dia],rs=Object.values(S.reg),pr=rs.length?rs.reduce((a,x)=>a+dur(x),0)/rs.length:0;
  return cab('Sueño','21 noches')+'<p class="sec">Tu horario</p><div class="card"><table><tr><td>Última cafeína</td><td class="mono">'+h.caf+'</td></tr><tr><td>Terminar de cenar</td><td class="mono">'+h.cena+'</td></tr><tr><td>Bajar las luces</td><td class="mono">'+h.luz+'</td></tr><tr><td>Empezar la rutina</td><td class="mono">'+h.aviso+'</td></tr><tr><td>A la cama</td><td class="mono">'+h.dormir+'</td></tr><tr><td>Despertar</td><td class="mono">'+S.desp+'</td></tr></table><button class="btn alt" data-hor>Cambiar mi horario</button></div>'+
  '<p class="sec">Elige la noche</p>'+tira(dia,d=>S.reg[d]?'ok':'')+'<div class="card hoy" style="margin-top:16px"><span class="tag">Noche '+dia+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p></div>'+
- '<button class="btn" data-resp>Respiración guiada</button><p class="sec">Lista de la noche · '+habs(dia)+' de '+HB.length+'</p><ul class="lista">'+HB.map(([k,t])=>'<li><button class="fila" data-hb="'+k+'" aria-pressed="'+!!m[k]+'"><span class="ck'+(m[k]?' on':'')+'">'+(m[k]?'✓':'')+'</span><b>'+t+'</b></button></li>').join('')+'</ul>'+
+ '<button class="btn" data-resp>Respiración guiada</button>'+auSec()+'<p class="sec">Lista de la noche · '+habs(dia)+' de '+HB.length+'</p><ul class="lista">'+HB.map(([k,t])=>'<li><button class="fila" data-hb="'+k+'" aria-pressed="'+!!m[k]+'"><span class="ck'+(m[k]?' on':'')+'">'+(m[k]?'✓':'')+'</span><b>'+t+'</b></button></li>').join('')+'</ul>'+
  '<p class="sec">Registro</p><button class="op" data-reg="'+dia+'"><b>'+(r?'Dormiste '+hrs(dur(r)):'Anotar cómo dormí')+'</b><span class="dat">'+(r?'De '+r.a+' a '+r.d+' · descanso '+r.q+' de 5':'Noche '+dia+', al despertar')+'</span></button>'+
  '<div class="card"><div class="fl dat"><span>Horas por noche</span><span>'+(pr?'Promedio '+hrs(pr):'Sin datos')+'</span></div><div class="graf" role="img" aria-label="Horas dormidas por noche">'+Array.from({length:21},(_,i)=>{const x=S.reg[i+1],v=x?Math.min(10,dur(x)):0;return '<i class="'+(v>=7?'b':'')+'" style="height:'+v*10+'%"></i>'}).join('')+'<u></u></div><p class="nota">La línea marca 7 horas, el mínimo recomendado para la mayoría de los adultos.</p></div>'+
  '<p class="cita">Si roncas fuerte, te falta el aire al dormir, o llevas semanas durmiendo mal, consulta a un profesional. Esta rutina no reemplaza un tratamiento.</p>'},
@@ -321,14 +342,15 @@ function cierra(){clearInterval(tm);tm=null;const o=$('.ov');if(o)o.remove()}
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 async function copia(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let b=false;try{b=document.execCommand('copy')}catch(_){}a.remove();toast(b?ok:'No se pudo copiar')}}
 function regHoja(d){const h=hor(),r=S.reg[d]||{a:h.dormir,d:S.desp,q:0};hoja('<div class="ey">Noche '+d+'</div><h2>¿Cómo dormiste?</h2><label for="ra">Me dormí a las</label><input class="in" type="time" id="ra" value="'+r.a+'"><label for="rd">Desperté a las</label><input class="in" type="time" id="rd" value="'+r.d+'"><p class="sec">Descanso, de 1 (malo) a 5 (muy bueno)</p><div class="filt" id="rq">'+[1,2,3,4,5].map(n=>'<button data-q="'+n+'" class="'+(r.q===n?'on':'')+'">'+n+'</button>').join('')+'</div><button class="btn" data-greg="'+d+'">Guardar</button>')}
-function resp(){hoja('<div class="ey">Respiración</div><h2>Inhala 4, exhala 6</h2><p class="q">Por la nariz si puedes, sin aguantar el aire ni forzar. Si te mareas, para y respira normal.</p><div class="globo"><div id="gl"></div><span id="gt" aria-live="polite">Listo</span></div><div class="reloj" id="gr">3:00</div><div class="filt" id="gm">'+[2,3,5].map(n=>'<button data-gm="'+n+'" class="'+(n===3?'on':'')+'">'+n+' min</button>').join('')+'</div><button class="btn" data-go>Empezar</button>')}
+function resp(){auPara();hoja('<div class="ey">Respiración</div><h2>Inhala 4, exhala 6</h2><p class="q">Por la nariz si puedes, sin aguantar el aire ni forzar. Si te mareas, para y respira normal.</p><div class="globo"><div id="gl"></div><span id="gt" aria-live="polite">Listo</span></div><div class="reloj" id="gr">3:00</div><div class="filt" id="gm">'+[2,3,5].map(n=>'<button data-gm="'+n+'" class="'+(n===3?'on':'')+'">'+n+' min</button>').join('')+'</div><button class="btn" data-go>Empezar</button>')}
 function corre(b){if(tm){clearInterval(tm);tm=null;b.textContent='Empezar';$('#gt').textContent='Listo';$('#gl').style.transform='';return}
  const T=+$('#gm .on').dataset.gm*60,t0=Date.now();b.textContent='Detener';let f='';
  const paso=()=>{const s=(Date.now()-t0)/1000,q=Math.max(0,Math.ceil(T-s));$('#gr').textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');
   if(s>=T){clearInterval(tm);tm=null;b.textContent='Empezar';$('#gt').textContent='Bien hecho';$('#gl').style.transform='';const d=actual();(S.hab[d]=S.hab[d]||{}).resp=1;save();pinta();return}
   const c=s%10,n=c<4?'Inhala':'Exhala';$('#gl').style.transform='scale('+(c<4?.5+c/8:1-(c-4)/12).toFixed(3)+')';if(n!==f){f=n;$('#gt').textContent=n}};paso();tm=setInterval(paso,50)}
 const alt=(o,d,k)=>{o[d]=o[d]||{};if(o[d][k])delete o[d][k];else o[d][k]=1;save();pinta()};
-document.addEventListener('change',e=>{if(e.target.id==='hd'&&HORA.test(e.target.value)){S.desp=e.target.value;save()}});
+document.addEventListener('input',e=>{if(e.target.id==='ab'&&au){au.currentTime=+e.target.value;$('#at').textContent=mmss(+e.target.value)}});
+document.addEventListener('change',e=>{if(e.target.id==='ab')e.target.blur();if(e.target.id==='hd'&&HORA.test(e.target.value)){S.desp=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
 document.addEventListener('click',e=>{if(e.target.classList.contains('ov')){cierra();pinta();return}
  const b=e.target.closest('button');if(!b)return;const x=b.dataset,h='x' in x;
@@ -338,6 +360,7 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('ov')){cier
  else if(x.sem){sem=+x.sem;pinta()}
  else if(x.ok)alt(S.com,dia,x.ok)
  else if(x.hb)alt(S.hab,dia,x.hb)
+ else if(x.au)auToca(+x.au)
  else if(x.cp)alt(S.cmp,sem,x.cp)
  else if(x.ver){const p=plato(platoDe(dia,x.ver));hoja('<img class="foto" src="'+p.f+'.webp" width="800" height="600" alt="'+p.n+'"><div class="ey">'+NCOM[x.ver]+' · '+p.m+' min</div><h2>'+p.n+'</h2><p class="sec">Para 1 persona</p><table>'+p.ing.map(([i,q])=>'<tr><td>'+I[i][0]+'</td><td class="mono">'+medida(i,q)+'</td></tr>').join('')+'</table><p class="sec">Preparación</p><ol class="pasos">'+p.pasos.map(t=>'<li>'+t+'</li>').join('')+'</ol>')}
  else if(x.set){const [k,v]=x.set.split(':');if(k==='tam')S.tam=v;else S[k]=+v;save();const o=$('.ov');if(o){b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b))}else{const y=scrollY;pinta();scrollTo(0,y)}}
