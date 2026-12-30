@@ -313,7 +313,7 @@ const auSec=()=>'<p class="sec">Audios para dormir</p><ul class="lista" id="al">
 const V={
 hoy(){const d=dia=actual(),h=hor(),n=NO[d-1],falta=d>1&&!S.reg[d-1];
  return cab('Hoy',NOM+' · 21 días')+(num(hoyF())-num(S.ini)>20?'<div class="av">Terminaste los 21 días. Puedes seguir usando '+(NUT?'los platos y las listas':'la rutina y tu registro')+', o empezar otra vez desde Más.</div>':'')+
- (NUT?'<p class="sec">Tus comidas</p><ul class="lista">'+COM.map(k=>fila(d,k)).join('')+'</ul><p class="cita">'+TIPS[d-1]+'</p><button class="btn" data-t="cmp">Ver mi lista de compras</button>':
+ (NUT?'<p class="sec">Tus comidas</p><ul class="lista">'+COM.map(k=>fila(d,k)).join('')+'</ul><p class="cita">'+TIPS[d-1]+'</p><button class="btn" data-t="cmp">Ver mi lista de compras</button>'+pdfSec():
  (falta?'<button class="op" data-reg="'+(d-1)+'"><b>¿Cómo dormiste anoche?</b><span class="dat">Anótalo en 10 segundos</span></button>':'')+
  '<p class="sec">Tu noche</p><div class="card hoy"><span class="tag">Noche '+d+'</span><h2>'+n[0]+'</h2><p class="q">'+n[1]+'</p><div class="tres"><div class="caja"><b>'+h.caf+'</b><small>Cafeína: fin</small></div><div class="caja"><b>'+h.aviso+'</b><small>Rutina</small></div><div class="caja"><b>'+h.dormir+'</b><small>A la cama</small></div></div><button class="btn" data-t="sue">Ver mi rutina</button></div><button class="btn alt" data-resp>Respiración guiada</button>'+auSec())},
 com(){return cab('Comidas','21 días')+'<p class="sec">Elige el día</p>'+tira(dia,d=>listos(d)===3?'ok':'')+'<p class="sec">Día '+dia+'</p><ul class="lista">'+COM.map(k=>fila(dia,k)).join('')+'</ul>'+(dia!==actual()?'<button class="btn alt" data-mover>Hacer que hoy sea el día '+dia+'</button>':'')+
@@ -329,7 +329,7 @@ sue(){const h=hor(),n=NO[dia-1],m=S.hab[dia]||{},r=S.reg[dia],rs=Object.values(S
  '<p class="sec">Registro</p><button class="op" data-reg="'+dia+'"><b>'+(r?'Dormiste '+hrs(dur(r)):'Anotar cómo dormí')+'</b><span class="dat">'+(r?'De '+r.a+' a '+r.d+' · descanso '+r.q+' de 5':'Noche '+dia+', al despertar')+'</span></button>'+
  '<div class="card"><div class="fl dat"><span>Horas por noche</span><span>'+(pr?'Promedio '+hrs(pr):'Sin datos')+'</span></div><div class="graf" role="img" aria-label="Horas dormidas por noche">'+Array.from({length:21},(_,i)=>{const x=S.reg[i+1],v=x?Math.min(10,dur(x)):0;return '<i class="'+(v>=7?'b':'')+'" style="height:'+v*10+'%"></i>'}).join('')+'<u></u></div><p class="nota">La línea marca 7 horas, el mínimo recomendado para la mayoría de los adultos.</p></div>'+
  '<p class="cita">Si roncas fuerte, te falta el aire al dormir, o llevas semanas durmiendo mal, consulta a un profesional. Esta rutina no reemplaza un tratamiento.</p>'},
-mas(){return cab('Ajustes','Tu plan')+(guarda?'':'<div class="av">Este navegador no está guardando tu avance. Ábrelo en pantalla completa o guarda tu código.</div>')+(NUT?opciones():horForm())+
+mas(){return cab('Ajustes','Tu plan')+(guarda?'':'<div class="av">Este navegador no está guardando tu avance. Ábrelo en pantalla completa o guarda tu código.</div>')+(NUT?opciones():horForm())+pdfSec()+
  '<p class="sec">Tu avance</p>'+(window.self!==window.top?'<a class="btn" target="_blank" rel="noopener" href="'+location.pathname+'#c='+encodeURIComponent(cod())+'">Abrir en pantalla completa</a>':'')+'<button class="btn alt" data-cod>Pasar mi avance a otro celular</button><button class="btn alt" data-cero>Empezar de nuevo</button><p class="sec">Tu otra app</p><a class="btn alt" href="../'+(NUT?'sueno':'nutricion')+'/">Ir a '+(NUT?'Sueño':'Nutrición')+'</a><p class="sec">Importante</p>'+aviso+(NUT?'<p class="nota">Los platos sin carne pueden llevar huevo y lácteos. Si tienes alergias, cambia ese ingrediente.</p>':'')}
 };
 const opciones=()=>'<p class="sec">Tamaño de porción</p><div class="filt"><button data-set="tam:n" class="'+(S.tam==='n'?'on':'')+'">Normal</button><button data-set="tam:g" class="'+(S.tam==='g'?'on':'')+'">Grande</button></div><p class="sec">Carnes</p><div class="filt"><button data-set="sin:0" class="'+(!S.sin?'on':'')+'">Como de todo</button><button data-set="sin:1" class="'+(S.sin?'on':'')+'">Sin carne ni pescado</button></div><p class="sec">Personas en la lista de compras</p><div class="filt">'+[1,2,3,4,5,6].map(n=>'<button data-set="per:'+n+'" class="'+(S.per===n?'on':'')+'">'+n+'</button>').join('')+'</div>';
@@ -350,6 +350,85 @@ function corre(b){if(tm){clearInterval(tm);tm=null;b.textContent='Empezar';$('#g
   const c=s%10,n=c<4?'Inhala':'Exhala';$('#gl').style.transform='scale('+(c<4?.5+c/8:1-(c-4)/12).toFixed(3)+')';if(n!==f){f=n;$('#gt').textContent=n}};paso();tm=setInterval(paso,50)}
 const alt=(o,d,k)=>{o[d]=o[d]||{};if(o[d][k])delete o[d][k];else o[d][k]=1;save();pinta()};
 document.addEventListener('input',e=>{if(e.target.id==='ab'&&au){au.currentTime=+e.target.value;$('#at').textContent=mmss(+e.target.value)}});
+/* ===== PLAN PARA IMPRIMIR: se dibuja en el celular con los datos de cada persona ===== */
+const KNOM='calistenia_pack_nombre';
+function leeNom(){try{const n=localStorage.getItem(KNOM);if(n)return n.slice(0,24);const o=JSON.parse(localStorage.getItem('calistenia21'));return o&&typeof o.nombre==='string'?o.nombre.slice(0,24):''}catch(e){return ''}}
+const foto=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+const PW=1700,PH=2200,PM=50,FB='"Black Ops One",Oswald,Impact,sans-serif',FO='Oswald,"Arial Narrow",Impact,sans-serif',FK='"Share Tech Mono",Consolas,monospace',cN='#12170e',cV='#46562a',cL='#b7cf7c',cP='#f3f1e2',cR='#8a3517';
+function lienzo(sem){const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const c=cv.getContext('2d');let sd=7+sem*31;const az=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const T=(t,x,y,f,col,al)=>{c.font=f;c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,x,y)};
+ const cabe=(t,p,f,w,min,fam)=>{do{c.font=p+' '+f+'px '+fam}while(c.measureText(t).width>w&&--f>min);return p+' '+f+'px '+fam};
+ const camo=(x,y,w,h,n)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='#2b3520';c.fillRect(x,y,w,h);for(let k=0;k<n;k++){c.fillStyle=['#1a2114','#46562a','#5d6638','#11150d'][k%4];const cx=x+az()*w,cy=y+az()*h,r=40+az()*70;c.beginPath();for(let a=0;a<9;a++){const q=a/9*6.283,z=r*(.55+az()*.7);c[a?'lineTo':'moveTo'](cx+Math.cos(q)*z*1.5,cy+Math.sin(q)*z)}c.closePath();c.lineJoin='round';c.lineWidth=26;c.strokeStyle=c.fillStyle;c.stroke();c.fill()}c.restore()};
+ const caja=(x,y,l)=>{c.fillStyle='#fffef5';c.fillRect(x,y,l,l);c.strokeStyle=cV;c.lineWidth=4;c.strokeRect(x,y,l,l)};
+ const parr=(t,x,y,w,p,f,min,max,fam,col,al)=>{let L;for(;;){c.font=p+' '+f+'px '+fam;L=[''];for(const q of t.split(' ')){const u=L[L.length-1],j=u?u+' '+q:q;if(!u||c.measureText(j).width<=w)L[L.length-1]=j;else L.push(q)}if((L.length<=max&&L.every(l=>c.measureText(l).width<=w))||f<=min)break;f--}
+  const it=Math.round(f*1.2);L.forEach((l,i)=>T(l,x,y+f+i*it,p+' '+f+'px '+fam,col,al));return L.length*it};
+ return {cv,c,T,cabe,camo,caja,parr}}
+function cabecera(z,o){const {c,T,cabe,camo}=z;c.fillStyle='#e4e1cb';c.fillRect(0,0,PW,PH);c.strokeStyle='#cfcbb0';c.lineWidth=1.5;for(let x=0;x<PW;x+=50){c.beginPath();c.moveTo(x,0);c.lineTo(x,PH);c.stroke()}for(let y=0;y<PH;y+=50){c.beginPath();c.moveTo(0,y);c.lineTo(PW,y);c.stroke()}
+ camo(0,0,PW,330,70);c.fillStyle='rgba(10,14,8,.80)';c.fillRect(0,0,PW,330);
+ if(o.im){const im=o.im,w=620,h=330,g0=c.createLinearGradient(PW-w-260,0,PW-w,0);g0.addColorStop(0,'rgba(12,16,10,0)');g0.addColorStop(1,'rgba(12,16,10,1)');c.fillStyle=g0;c.fillRect(PW-w-260,0,261,h);c.drawImage(im,0,90,im.width,h*im.width/w,PW-w,0,w,h);const g=c.createLinearGradient(PW-w,0,PW-w+300,0);g.addColorStop(0,'rgba(12,16,10,1)');g.addColorStop(1,'rgba(12,16,10,0)');c.fillStyle=g;c.fillRect(PW-w,0,w,h)}
+ T(o.op,PM,62,'400 27px '+FK,cL);T('RECLUTA',PM,104,'400 24px '+FK,'#a3b096');const N=o.nom.toUpperCase();T(N,PM,196,cabe(N,'400',96,1040,34,FB),'#f1f2e4');
+ T(o.l1,PM,250,'400 30px '+FK,'#dbe3c8');T(o.l2,PM,298,'400 26px '+FK,'#a3b096');
+ c.fillStyle=cL;c.fillRect(PW-370,246,320,62);T(o.tag,PW-210,290,cabe(o.tag,'400',32,296,18,FB),cN,'center');
+ c.fillStyle=cN;c.fillRect(0,330,PW,112);c.fillStyle='#c4572f';c.fillRect(0,330,14,112);T(o.k,PM,368,'400 24px '+FK,'#e08a6a');T(o.t,PM,420,cabe(o.t,'600',44,PW-2*PM,20,FO),'#f1f2e4')}
+function hojaMenu(nom,w,F){const z=lienzo(w),{c,T,camo,caja,parr,cv}=z,cl={b:'DESAYUNO',c:'COMIDA',s:'COLACIÓN',n:'CENA'};
+ cabecera(z,{im:F.portada,nom,op:'CALISTENIA MILITARY // NUTRICIÓN 21 DÍAS',l1:'MENÚ: '+(S.sin?'SIN CARNE NI PESCADO':'COMO DE TODO')+'  |  PORCIÓN: '+(S.tam==='g'?'GRANDE':'NORMAL'),l2:'INICIO: ____ /____ /______',tag:'SEMANA '+w+' DE 3',k:'TU PLATO',t:'La mitad verduras  ·  1 palma de proteína  ·  1 puño de grano, tortilla o papa  ·  1 pulgar de grasas'});
+ const y0=458,ch=225,gy=6,lw=150,cw=(PW-2*PM-lw)/4;
+ for(let i=0;i<7;i++){const d=w*7-6+i,y=y0+i*(ch+gy),x=PM,W=PW-2*PM;c.fillStyle=cP;c.fillRect(x,y,W,ch);camo(x,y,lw,ch,14);c.fillStyle='rgba(12,16,10,.55)';c.fillRect(x,y,lw,ch);
+  T('DÍA',x+lw/2,y+38,'400 26px '+FK,cL,'center');T(String(d).padStart(2,'0'),x+lw/2,y+118,'400 78px '+FB,'#f1f2e4','center');caja(x+lw/2-30,y+140,60);
+  c.fillStyle=cV;c.fillRect(x+lw,y,W-lw,38);
+  COM.forEach((k,j)=>{const p=plato(platoDe(d,k)),cx=x+lw+j*cw,im=F[p.f],l=171;T(cl[k],cx+12,y+28,'600 25px '+FO,'#f3f1e2');T(p.m+' MIN',cx+cw-12,y+27,'400 22px '+FK,'#e4e9cf','right');
+   if(im){const s=im.height;c.drawImage(im,(im.width-s)/2,0,s,s,cx+8,y+46,l,l)}c.strokeStyle=cV;c.lineWidth=3;c.strokeRect(cx+8,y+46,l,l);
+   parr(p.n,cx+l+20,y+46,cw-l-28,'600',27,17,6,FO,cN);if(j){c.strokeStyle='#bdb999';c.lineWidth=2;c.beginPath();c.moveTo(cx,y+38);c.lineTo(cx,y+ch);c.stroke()}});
+  c.strokeStyle=cN;c.lineWidth=3;c.strokeRect(x,y,W,ch)}
+ const y=y0+7*(ch+gy)+26;T('MI PLATO FAVORITO: ______________________________',PM,y+14,'400 25px '+FK,cN);T('La colación es opcional. Las recetas y cantidades están en la app. Información general, no es un plan médico.',PM,y+52,'400 21px '+FK,'#4f543f');T('AGUA: TU BEBIDA PRINCIPAL',PW-PM,y+14,'400 26px '+FB,cV,'right');return cv}
+function hojaCompras(nom,w,F){const z=lienzo(w+3),{c,T,cabe,caja,cv}=z,t=lista(w),ks=Object.keys(t);
+ cabecera(z,{im:F.portada,nom,op:'CALISTENIA MILITARY // NUTRICIÓN 21 DÍAS',l1:'PARA '+S.per+(S.per>1?' PERSONAS':' PERSONA')+(S.sin?'  |  SIN CARNE NI PESCADO':'')+(S.tam==='g'?'  |  PORCIÓN GRANDE':''),l2:'FECHA DE COMPRA: ____ /____ /______',tag:'SEMANA '+w+' DE 3',k:'ABASTECIMIENTO',t:'Lista de compras: días '+(w*7-6)+' al '+(w*7)+'  ·  '+ks.length+' productos'});
+ const G=['Verduras','Frutas','Carnes y pescado','Refrigerador','Despensa'].map(s=>[s,ks.filter(i=>I[i][1]===s).sort((a,b)=>I[a][0].localeCompare(I[b][0]))]).filter(g=>g[1].length),al=a=>a.reduce((n,g)=>n+g[1].length+1.45,0);
+ let m=1;for(let i=1;i<G.length;i++)if(Math.max(al(G.slice(0,i)),al(G.slice(i)))<Math.max(al(G.slice(0,m)),al(G.slice(m))))m=i;
+ const col=[G.slice(0,m),G.slice(m)],y0=466,h=Math.min(76,1560/Math.max(...col.map(al))),cw=(PW-2*PM-24)/2;
+ col.forEach((gs,j)=>{const x=PM+j*(cw+24);let y=y0;gs.forEach(([s,l])=>{c.fillStyle=cV;c.fillRect(x,y,cw,h*.95);T(s.toUpperCase(),x+16,y+h*.95/2+12,'400 34px '+FB,'#f3f1e2');T(String(l.length),x+cw-16,y+h*.95/2+11,'400 30px '+FK,cL,'right');y+=h*.95;
+  c.fillStyle=cP;c.fillRect(x,y,cw,h*l.length);l.forEach((i,n)=>{const q=medida(i,t[i],1).toUpperCase(),b=h*.56;if(n){c.strokeStyle='#cfcbb0';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x+cw,y);c.stroke()}caja(x+14,y+(h-b)/2,b);c.font='400 29px '+FK;const qw=c.measureText(q).width;T(I[i][0],x+b+32,y+h/2+11,cabe(I[i][0],'600',32,cw-b-qw-64,18,FO),cN);T(q,x+cw-14,y+h/2+10,'400 29px '+FK,cR,'right');y+=h});
+  c.strokeStyle=cN;c.lineWidth=3;c.strokeRect(x,y-h*(l.length+.95),cw,h*(l.length+.95));y+=h*.5})});
+ T('Ten también sal, pimienta y las hierbas que te gusten. Una taza de frijol o garbanzo crudo rinde cerca de 2 ½ tazas cocidas.',PM,2090,'400 23px '+FK,cN);T('Congela la carne o el pescado que no uses en 2 días.',PM,2122,'400 23px '+FK,cN);T('EXTRAS: ____________________________________________________________________________',PM,2170,'400 25px '+FK,cN);return cv}
+function hojaRegistro(nom,F){const z=lienzo(8),{c,T,parr,caja,camo,cv}=z,h=hor(),x=PM,W=PW-2*PM;
+ cabecera(z,{im:F.portada,nom,op:'CALISTENIA MILITARY // SUEÑO 21 NOCHES',l1:'DESPERTAR: '+S.desp+'  |  EN CAMA: '+h.dormir,l2:'INICIO: ____ /____ /______',tag:'HOJA 1 DE 2',k:'OBJETIVO',t:'La misma hora para dormir y despertar, durante 21 noches'});
+ const H=[['ÚLTIMA CAFEÍNA',h.caf],['FIN DE LA CENA',h.cena],['BAJAR LUCES',h.luz],['RUTINA',h.aviso],['A LA CAMA',h.dormir],['DESPERTAR',S.desp]],w=(W-5*12)/6;
+ H.forEach(([t,v],i)=>{const a=x+i*(w+12);c.fillStyle=i===4?cV:cN;c.fillRect(a,462,w,128);T(t,a+w/2,498,'400 23px '+FK,cL,'center');T(v,a+w/2,566,'400 60px '+FB,'#f1f2e4','center')});
+ const y0=608,hh=74,r=66,cn=130,ch=162,cd=W-cn-ch*6;c.fillStyle=cV;c.fillRect(x,y0,W,hh);T('NOCHE',x+cn/2,y0+46,'600 28px '+FO,'#f3f1e2','center');
+ ['Cafeína a tiempo','Cena con tiempo','Luces bajas','Celular lejos','Cuarto listo','Respiración'].forEach((t,i)=>{const l=/ a | con /.test(t);parr(t,x+cn+ch*i+ch/2,y0+(l?2:18),ch-14,'600',27,20,2,FO,'#f3f1e2','center')});
+ T('HORAS',x+cn+ch*6+cd*.28,y0+46,'600 28px '+FO,'#f3f1e2','center');T('DESCANSO',x+cn+ch*6+cd*.74,y0+46,'600 28px '+FO,'#f3f1e2','center');
+ for(let i=0;i<21;i++){const y=y0+hh+i*r,s=Math.floor(i/7);c.fillStyle=s%2?'#dfe3c9':cP;c.fillRect(x,y,W,r);c.fillStyle=cN;c.fillRect(x,y,cn,r);T(String(i+1).padStart(2,'0'),x+cn/2,y+48,'400 42px '+FB,'#f1f2e4','center');
+  for(let j=0;j<6;j++)caja(x+cn+ch*j+ch/2-20,y+13,40);const a=x+cn+ch*6;c.strokeStyle=cN;c.lineWidth=2;c.beginPath();c.moveTo(a+cd*.1,y+52);c.lineTo(a+cd*.46,y+52);c.stroke();
+  for(let j=1;j<=5;j++)T(String(j),a+cd*.52+(j-.5)*cd*.088,y+44,'400 32px '+FK,cR,'center');c.strokeStyle='#bdb999';c.beginPath();c.moveTo(x+cn,y+r);c.lineTo(x+W,y+r);c.stroke()}
+ c.strokeStyle=cN;c.lineWidth=3;c.strokeRect(x,y0,W,hh+21*r);
+ T('HORAS: las que dormiste. DESCANSO: encierra un número, de 1 (malo) a 5 (muy bueno).',x,2112,'400 23px '+FK,cN);T('Si roncas fuerte, te falta el aire al dormir o llevas semanas durmiendo mal, consulta a un profesional.',x,2154,'400 21px '+FK,'#4f543f');return cv}
+function hojaNoches(nom,F){const z=lienzo(9),{c,T,parr,caja,camo,cv}=z;
+ cabecera(z,{im:F.portada,nom,op:'CALISTENIA MILITARY // SUEÑO 21 NOCHES',l1:'UNA INDICACIÓN CADA NOCHE',l2:'MARCA LA CASILLA AL CUMPLIRLA',tag:'HOJA 2 DE 2',k:'MISIÓN NOCTURNA',t:'Un cambio pequeño por noche. Quédate con los que te funcionen.'});
+ const g=14,w=(PW-2*PM-2*g)/3,h=214,y0=512;
+ for(let s=0;s<3;s++){const x=PM+s*(w+g);c.fillStyle=cL;c.fillRect(x,456,w,48);T('SEMANA '+(s+1),x+w/2,492,'400 32px '+FB,cN,'center');
+  for(let i=0;i<7;i++){const n=NO[s*7+i],y=y0+i*(h+6),lw=88;c.fillStyle=cP;c.fillRect(x,y,w,h);camo(x,y,lw,h,8);c.fillStyle='rgba(12,16,10,.55)';c.fillRect(x,y,lw,h);T(String(s*7+i+1).padStart(2,'0'),x+lw/2,y+66,'400 50px '+FB,'#f1f2e4','center');caja(x+lw/2-24,y+h-72,48);
+   const a=parr(n[0].toUpperCase(),x+lw+14,y+8,w-lw-26,'600',29,20,2,FO,cV);parr(n[1],x+lw+14,y+14+a,w-lw-26,'400',28,17,Math.floor((h-a-20)/33),FO,cN);c.strokeStyle=cN;c.lineWidth=3;c.strokeRect(x,y,w,h)}}
+ T('NOCHE DIFÍCIL (10 MIN): LUCES BAJAS + CELULAR LEJOS + RESPIRACIÓN',PM,2116,'400 27px '+FB,cV);T('Información general para adultos sanos; no es un tratamiento médico.',PM,2160,'400 21px '+FK,'#4f543f');return cv}
+async function hojas(nom){
+ try{await Promise.race([Promise.all(['400 60px "Black Ops One"','600 60px Oswald','400 60px Oswald','400 24px "Share Tech Mono"'].map(f=>document.fonts.load(f,'Ññ½á1'))),new Promise(r=>setTimeout(r,5000))])}catch(e){}
+ const F={},R=[],pon=cv=>{const b=atob(cv.toDataURL('image/jpeg',.88).split(',')[1]);cv.width=cv.height=0;R.push(Uint8Array.from(b,x=>x.charCodeAt(0)))};F.portada=await foto('../portada.jpg');
+ if(!NUT){pon(hojaRegistro(nom,F));pon(hojaNoches(nom,F));return R}
+ const fs=new Set();for(let d=1;d<=21;d++)COM.forEach(k=>fs.add(plato(platoDe(d,k)).f));await Promise.all([...fs].map(f=>foto(f+'.webp').then(i=>F[f]=i)));if([...fs].some(f=>!F[f]))throw new Error('fotos');
+ for(let w=1;w<=3;w++)pon(hojaMenu(nom,w,F));for(let w=1;w<=3;w++)pon(hojaCompras(nom,w,F));return R}
+const ARCH=NUT?'Mi-menu-21-dias.pdf':'Mi-rutina-de-sueno.pdf';
+function pdfDe(IM){const te=new TextEncoder(),P=[],of=[];let n=0;const add=x=>{const u=typeof x==='string'?te.encode(x):x;P.push(u);n+=u.length},ob=(i,t)=>{of[i]=n;add(i+' 0 obj\n'+t)};
+ add('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');ob(2,'<</Type/Pages/Kids['+IM.map((_,i)=>3+i*3+' 0 R').join(' ')+']/Count '+IM.length+'>>\nendobj\n');const s='q 612 0 0 792 0 0 cm /I Do Q';
+ IM.forEach((img,i)=>{const k=3+i*3;ob(k,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</I '+(k+1)+' 0 R>>>>/Contents '+(k+2)+' 0 R>>\nendobj\n');
+  ob(k+1,'<</Type/XObject/Subtype/Image/Width '+PW+'/Height '+PH+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+img.length+'>>\nstream\n');add(img);add('\nendstream\nendobj\n');ob(k+2,'<</Length '+s.length+'>>\nstream\n'+s+'\nendstream\nendobj\n')});
+ const x=n,t=of.length;add('xref\n0 '+t+'\n0000000000 65535 f \n'+of.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+t+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');return new File(P,ARCH,{type:'application/pdf'})}
+let pdfU=[],pdfF;
+const pdfSec=()=>'<p class="sec">Para imprimir</p><button class="btn alt" data-pdf>'+(NUT?'Imprimir mi menú y mis compras':'Imprimir mi rutina de sueño')+'</button>';
+function pdfHoja(){hoja('<h2>Tu plan para imprimir</h2><p class="q">'+(NUT?'Son 6 hojas: el menú con fotos y la lista de compras de cada semana. Usa las opciones que elegiste en Más: porción, carnes y personas.':'Son 2 hojas: tu horario con el registro de 21 noches, y la indicación de cada noche.')+'</p><label for="pn">Tu nombre</label><input class="in" id="pn" maxlength="24" autocomplete="given-name"><button class="btn" data-hpdf style="margin-top:14px">Crear mi PDF</button><div id="pres" aria-live="polite"></div>');$('#pn').value=leeNom()}
+async function hazPdf(b){const nom=$('#pn').value.trim();if(!nom){toast('Escribe tu nombre');$('#pn').focus();return}try{localStorage.setItem(KNOM,nom)}catch(e){}b.disabled=true;b.textContent='Creando…';
+ try{const IM=await hojas(nom);pdfF=pdfDe(IM);pdfU.forEach(u=>URL.revokeObjectURL(u));pdfU=[URL.createObjectURL(pdfF),...IM.map(i=>URL.createObjectURL(new Blob([i],{type:'image/jpeg'})))];const r=$('#pres');if(!r)return;let co=false;try{co=!!(navigator.canShare&&navigator.canShare({files:[pdfF]}))}catch(e){}
+  r.innerHTML='<a class="btn" style="margin-top:16px" href="'+pdfU[0]+'" download="'+ARCH+'">Descargar PDF</a>'+(co?'<button class="btn alt" data-pcomp>Compartir o imprimir</button>':'')+(window.self!==window.top?'<p class="nota">¿No se descarga? Abre la app en pantalla completa y créalo ahí.</p><a class="btn alt" target="_blank" rel="noopener" href="'+location.pathname+'#c='+encodeURIComponent(cod())+'">Abrir en pantalla completa</a>':'')+'<p class="nota">Al imprimir, elige «Ajustar a la página». Sirve en hoja carta o A4.</p>'+pdfU.slice(1).map((u,i)=>'<img src="'+u+'" alt="Hoja '+(i+1)+' de tu plan" style="display:block;width:100%;margin:16px 0;border:1px solid var(--line)">').join('');r.scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){toast('No se pudo crear. Revisa tu internet e inténtalo otra vez')}b.disabled=false;b.textContent='Crear mi PDF otra vez'}
+async function pcomp(){try{await navigator.share({files:[pdfF],title:'Mi plan de 21 días'})}catch(e){if(e.name!=='AbortError')toast('Usa Descargar PDF')}}
 document.addEventListener('change',e=>{if(e.target.id==='ab')e.target.blur();if(e.target.id==='hd'&&HORA.test(e.target.value)){S.desp=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
 document.addEventListener('click',e=>{if(e.target.classList.contains('ov')){cierra();pinta();return}
@@ -371,6 +450,9 @@ document.addEventListener('click',e=>{if(e.target.classList.contains('ov')){cier
  else if(x.reg)regHoja(+x.reg)
  else if(x.q){b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b))}
  else if(x.greg){const a=$('#ra').value,d=$('#rd').value,q=$('#rq .on');if(!HORA.test(a)||!HORA.test(d))return toast('Revisa las horas');if(!q)return toast('Elige del 1 al 5');if(!dur({a,d}))return toast('Las dos horas son iguales');S.reg[x.greg]={a,d,q:+q.dataset.q};save();cierra();pinta();toast('Guardado')}
+ else if('pdf' in x)pdfHoja()
+ else if('hpdf' in x)hazPdf(b)
+ else if('pcomp' in x)pcomp()
  else if('resp' in x)resp()
  else if(x.gm){if(tm)return;b.parentNode.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b));$('#gr').textContent=x.gm+':00'}
  else if('go' in x)corre(b)
